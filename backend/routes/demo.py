@@ -44,7 +44,7 @@ def run_demo_scenario(
     if not scenario_exists(payload.scenario_id):
         raise HTTPException(status_code=404, detail=f"Scenario '{payload.scenario_id}' not found.")
 
-    registry = request.app.state.registry
+    registry = getattr(request.state, "registry", request.app.state.registry)
     if not registry.ready:
         raise HTTPException(status_code=503, detail="ML models are not ready.")
 
@@ -53,6 +53,11 @@ def run_demo_scenario(
     total_steps = len(steps)
 
     sess = db.query(models.DemoSession).filter(models.DemoSession.session_id == session_id).first()
+    workspace = getattr(request.state, "workspace", None)
+    if workspace and (sess is None or payload.mode == "full"):
+        if workspace.runs >= 16:
+            raise HTTPException(status_code=429, detail="Run limit reached. Return after 30 minutes of inactivity.")
+        workspace.runs += 1
     if sess is None:
         sess = models.DemoSession(
             session_id=session_id,
@@ -160,7 +165,7 @@ def reset_demo_session(
     request: Request,
     db: Session = Depends(get_db),
 ) -> dict:
-    registry = request.app.state.registry
+    registry = getattr(request.state, "registry", request.app.state.registry)
     deleted = reset_session_data(db, registry, payload.session_id)
     return {
         "session_id": payload.session_id,

@@ -31,6 +31,10 @@ SQLAlchemy / SQLite → alerts, incidents and simulated analyst decisions
 
 The primary model is a HistGradientBoostingClassifier trained on synthetic CERT r4.2 daily behavior. An Isolation Forest provides a secondary anomaly signal. The feature pipeline uses pandas and NumPy. Historical statistics use past records, including 7-, 14- and 30-day windows. The classifier threshold and the final 0–100 risk score serve different purposes. Neither estimates the probability of theft.
 
+## Hosted hackathon demo
+
+Use [the Render and Vercel setup](DEPLOYMENT.md) for an isolated, temporary simulation. The local defaults share one database and must stay on localhost. Never enter real company data, credentials or personal information in the demo.
+
 ## Run locally on Windows
 
 Use PowerShell from the repository root. The project was developed with Python 3.14 and Node.js 26 with npm. The trained models, configuration and aggregate demo template are included. **No raw CSV, processed Parquet files or retraining are needed for the app.** Only load joblib artifacts from trusted sources.

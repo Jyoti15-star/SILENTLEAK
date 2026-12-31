@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend import config
-from backend.database import init_db
+from backend.database import get_db, init_db
 from backend.routes import activity, alerts, dashboard, demo, health, incidents, users
 from backend.services.model_registry import ModelRegistry
 
@@ -36,14 +36,20 @@ def create_app() -> FastAPI:
             "Unauthenticated local development prototype — NOT for production deployment."
         ),
         lifespan=lifespan,
+        openapi_url=None if config.PUBLIC_DEMO else "/openapi.json",
     )
+
+    if config.PUBLIC_DEMO:
+        from backend.public_demo import DemoGuard, demo_db
+        app.dependency_overrides[get_db] = demo_db
+        app.add_middleware(DemoGuard)
 
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.CORS_ORIGINS,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-        allow_headers=["Content-Type", "Accept"],
+        allow_headers=["Content-Type", "Accept", "X-Demo-Workspace"],
     )
 
     for r in (

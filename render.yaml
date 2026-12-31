@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: silentleak-api
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: "python -m pip install --only-binary=:all: -r requirements-render.txt"
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.3"
+      - key: SILENTLEAK_PUBLIC_DEMO
+        value: "1"
+      - key: SILENTLEAK_CORS_ORIGINS
+        sync: false
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

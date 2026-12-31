@@ -20,7 +20,7 @@ def analyze_activity(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    registry = request.app.state.registry
+    registry = getattr(request.state, "registry", request.app.state.registry)
     if not registry.ready:
         raise HTTPException(status_code=503, detail="ML models are not ready.")
 
@@ -46,12 +46,15 @@ def analyze_activity(
 @router.post("/activity/custom", response_model=AnalysisResultResponse, status_code=201)
 def custom_activity(payload: CustomActivity, request: Request, db: Session = Depends(get_db)):
     """Score an independent history and return the last recorded assessment."""
-    registry = request.app.state.registry
+    registry = getattr(request.state, "registry", request.app.state.registry)
     if not registry.ready:
         raise HTTPException(status_code=503, detail="ML models are not ready.")
     session = "custom-" + uuid4().hex
     context = payload.context.model_dump()
     context["is_simulated"] = True
+    volume = context["transfer_volume_bytes"]
+    if hasattr(request.state, "workspace") and volume is not None and not 0 <= volume <= 10000 * 1048576:
+        raise HTTPException(status_code=422, detail="Transfer size must be between 0 and 10000 MB.")
     if context["external_network_alert"]:
         raise HTTPException(status_code=422, detail="Network alerts are not supported here.")
     try:

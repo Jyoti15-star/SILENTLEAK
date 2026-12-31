@@ -24,7 +24,10 @@ _raw_origins = os.getenv(
     "SILENTLEAK_CORS_ORIGINS",
     "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000",
 )
-CORS_ORIGINS: list[str] = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+CORS_ORIGINS: list[str] = [o.strip().rstrip("/") for o in _raw_origins.split(",") if o.strip()]
+PUBLIC_DEMO = os.getenv("SILENTLEAK_PUBLIC_DEMO", "1" if os.getenv("RENDER") == "true" else "0") == "1"
+if PUBLIC_DEMO and (not CORS_ORIGINS or "*" in CORS_ORIGINS):
+    raise ValueError("Set SILENTLEAK_CORS_ORIGINS to the exact frontend origin.")
 
 RISK_CONFIG_PATH: Path = CONFIG_DIR / "risk_config.json"
 VAL_PARQUET_PATH: Path = PROCESSED_DIR / "validation.parquet"

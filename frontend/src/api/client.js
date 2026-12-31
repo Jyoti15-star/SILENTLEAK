@@ -9,6 +9,18 @@ export const API_BASE_URL = (
 
 const API_V1 = `${API_BASE_URL}/api/v1`;
 
+// Anonymous capability for the hosted demo. Never put it in URLs or build variables.
+function demoWorkspace() {
+  const value = crypto.randomUUID().replaceAll("-", "");
+  try {
+    const stored = localStorage.getItem("silentleak_workspace");
+    if (/^[a-f0-9]{32}$/.test(stored)) return stored;
+    localStorage.setItem("silentleak_workspace", value);
+  } catch { /* This tab can still run the demo without persistent storage. */ }
+  return value;
+}
+const workspace = import.meta.env.VITE_API_BASE_URL ? demoWorkspace() : null;
+
 export class ApiError extends Error {
   constructor(message, status, detail) {
     super(message);
@@ -34,6 +46,7 @@ async function request(path, { method = "GET", params = null, body = null } = {}
       method,
       headers: {
         Accept: "application/json",
+        ...(workspace ? { "X-Demo-Workspace": workspace } : {}),
         ...(body !== null ? { "Content-Type": "application/json" } : {}),
       },
       ...(body !== null ? { body: JSON.stringify(body) } : {}),
