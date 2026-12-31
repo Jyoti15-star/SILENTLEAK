@@ -1,0 +1,1484 @@
+{
+  "generated_at_utc": "2026-12-29T13:18:34.711218+00:00",
+  "runtime_seconds": 106.42,
+  "dataset_sizes": {
+    "train_total": 208167,
+    "train_normal_only": 207596,
+    "validation_total": 60812,
+    "validation_primary_eval": 60808,
+    "test_total": 61473,
+    "test_primary_eval": 61471
+  },
+  "selected_model": {
+    "name": "IF_normal_only__no_tenure_ms1024",
+    "training_mode": "semi_supervised_normal_only",
+    "feature_set": "config_a_no_tenure",
+    "n_features": 179,
+    "frozen_threshold": 0.1569376446750257,
+    "params": {
+      "n_estimators": 300,
+      "max_samples": 1024,
+      "max_features": 0.8,
+      "contamination": "auto",
+      "random_state": 42,
+      "n_jobs": -1
+    }
+  },
+  "validation": {
+    "always_normal_baseline": {
+      "threshold": null,
+      "total_rows": 60808,
+      "positives": 255,
+      "negatives": 60553,
+      "prevalence_pct": 0.41935,
+      "alerts_flagged": 0,
+      "alerts_pct": 0.0,
+      "alerts_per_1000_user_days": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 255,
+      "tn": 60553,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "pr_auc": 0.004194,
+      "roc_auc": 0.5,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.995806
+    },
+    "selected_model_practical": {
+      "threshold": 0.1569376446750257,
+      "total_rows": 60808,
+      "positives": 255,
+      "negatives": 60553,
+      "prevalence_pct": 0.41935,
+      "alerts_flagged": 14,
+      "alerts_pct": 0.023,
+      "alerts_per_1000_user_days": 0.23,
+      "tp": 2,
+      "fp": 12,
+      "fn": 253,
+      "tn": 60541,
+      "precision": 0.142857,
+      "recall": 0.007843,
+      "f1_score": 0.01487,
+      "pr_auc": 0.01645,
+      "roc_auc": 0.874261,
+      "false_positive_rate": 0.000198,
+      "accuracy": 0.995642
+    },
+    "selected_model_unconstrained_best_f1": {
+      "threshold": -0.11487439273234423,
+      "total_rows": 60808,
+      "positives": 255,
+      "negatives": 60553,
+      "prevalence_pct": 0.41935,
+      "alerts_flagged": 12177,
+      "alerts_pct": 20.0253,
+      "alerts_per_1000_user_days": 200.253,
+      "tp": 227,
+      "fp": 11950,
+      "fn": 28,
+      "tn": 48603,
+      "precision": 0.018642,
+      "recall": 0.890196,
+      "f1_score": 0.036519,
+      "pr_auc": 0.01645,
+      "roc_auc": 0.874261,
+      "false_positive_rate": 0.197348,
+      "accuracy": 0.803019
+    },
+    "selected_model_sensitivity_incl_neg1": {
+      "threshold": 0.1569376446750257,
+      "total_rows": 60812,
+      "positives": 259,
+      "negatives": 60553,
+      "prevalence_pct": 0.4259,
+      "alerts_flagged": 14,
+      "alerts_pct": 0.023,
+      "alerts_per_1000_user_days": 0.23,
+      "tp": 2,
+      "fp": 12,
+      "fn": 257,
+      "tn": 60541,
+      "precision": 0.142857,
+      "recall": 0.007722,
+      "f1_score": 0.014652,
+      "pr_auc": 0.016426,
+      "roc_auc": 0.871402,
+      "false_positive_rate": 0.000198,
+      "accuracy": 0.995577
+    },
+    "alert_budgets_primary": [
+      {
+        "threshold": 0.09536262961527855,
+        "total_rows": 60808,
+        "positives": 255,
+        "negatives": 60553,
+        "prevalence_pct": 0.41935,
+        "alerts_flagged": 305,
+        "alerts_pct": 0.5016,
+        "alerts_per_1000_user_days": 5.016,
+        "tp": 2,
+        "fp": 303,
+        "fn": 253,
+        "tn": 60250,
+        "precision": 0.006557,
+        "recall": 0.007843,
+        "f1_score": 0.007143,
+        "pr_auc": 0.01645,
+        "roc_auc": 0.874261,
+        "false_positive_rate": 0.005004,
+        "accuracy": 0.990856,
+        "target_alert_budget_pct": 0.5
+      },
+      {
+        "threshold": 0.0705323024105163,
+        "total_rows": 60808,
+        "positives": 255,
+        "negatives": 60553,
+        "prevalence_pct": 0.41935,
+        "alerts_flagged": 609,
+        "alerts_pct": 1.0015,
+        "alerts_per_1000_user_days": 10.015,
+        "tp": 3,
+        "fp": 606,
+        "fn": 252,
+        "tn": 59947,
+        "precision": 0.004926,
+        "recall": 0.011765,
+        "f1_score": 0.006944,
+        "pr_auc": 0.01645,
+        "roc_auc": 0.874261,
+        "false_positive_rate": 0.010008,
+        "accuracy": 0.98589,
+        "target_alert_budget_pct": 1.0
+      },
+      {
+        "threshold": 0.037398135684882254,
+        "total_rows": 60808,
+        "positives": 255,
+        "negatives": 60553,
+        "prevalence_pct": 0.41935,
+        "alerts_flagged": 1217,
+        "alerts_pct": 2.0014,
+        "alerts_per_1000_user_days": 20.014,
+        "tp": 5,
+        "fp": 1212,
+        "fn": 250,
+        "tn": 59341,
+        "precision": 0.004108,
+        "recall": 0.019608,
+        "f1_score": 0.006793,
+        "pr_auc": 0.01645,
+        "roc_auc": 0.874261,
+        "false_positive_rate": 0.020016,
+        "accuracy": 0.975957,
+        "target_alert_budget_pct": 2.0
+      },
+      {
+        "threshold": 0.014577249430706578,
+        "total_rows": 60808,
+        "positives": 255,
+        "negatives": 60553,
+        "prevalence_pct": 0.41935,
+        "alerts_flagged": 1825,
+        "alerts_pct": 3.0012,
+        "alerts_per_1000_user_days": 30.012,
+        "tp": 7,
+        "fp": 1818,
+        "fn": 248,
+        "tn": 58735,
+        "precision": 0.003836,
+        "recall": 0.027451,
+        "f1_score": 0.006731,
+        "pr_auc": 0.01645,
+        "roc_auc": 0.874261,
+        "false_positive_rate": 0.030023,
+        "accuracy": 0.966024,
+        "target_alert_budget_pct": 3.0
+      },
+      {
+        "threshold": -0.020662885109242798,
+        "total_rows": 60808,
+        "positives": 255,
+        "negatives": 60553,
+        "prevalence_pct": 0.41935,
+        "alerts_flagged": 3041,
+        "alerts_pct": 5.001,
+        "alerts_per_1000_user_days": 50.01,
+        "tp": 18,
+        "fp": 3023,
+        "fn": 237,
+        "tn": 57530,
+        "precision": 0.005919,
+        "recall": 0.070588,
+        "f1_score": 0.010922,
+        "pr_auc": 0.01645,
+        "roc_auc": 0.874261,
+        "false_positive_rate": 0.049923,
+        "accuracy": 0.946389,
+        "target_alert_budget_pct": 5.0
+      },
+      {
+        "threshold": -0.0750363921863308,
+        "total_rows": 60808,
+        "positives": 255,
+        "negatives": 60553,
+        "prevalence_pct": 0.41935,
+        "alerts_flagged": 6081,
+        "alerts_pct": 10.0003,
+        "alerts_per_1000_user_days": 100.003,
+        "tp": 96,
+        "fp": 5985,
+        "fn": 159,
+        "tn": 54568,
+        "precision": 0.015787,
+        "recall": 0.376471,
+        "f1_score": 0.030303,
+        "pr_auc": 0.01645,
+        "roc_auc": 0.874261,
+        "false_positive_rate": 0.098839,
+        "accuracy": 0.898961,
+        "target_alert_budget_pct": 10.0
+      }
+    ],
+    "per_label_and_users": {
+      "by_raw_label": {
+        "1": {
+          "rows": 20,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 9,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        },
+        "2": {
+          "rows": 231,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 12,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        },
+        "3": {
+          "rows": 4,
+          "rows_detected": 2,
+          "row_recall": 0.5,
+          "unique_users": 2,
+          "unique_users_detected": 1,
+          "user_recall": 0.5,
+          "detection_delay_days": {
+            "min_days": 0.0,
+            "median_days": 0.0,
+            "mean_days": 0.0,
+            "max_days": 0.0,
+            "zero_day_detections": 1
+          }
+        },
+        "-1": {
+          "rows": 4,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 1,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        }
+      },
+      "overall_primary_positive_users": {
+        "unique_positive_users": 23,
+        "unique_users_detected": 1,
+        "user_recall": 0.043478,
+        "detection_delay_days": {
+          "min_days": 0.0,
+          "median_days": 0.0,
+          "mean_days": 0.0,
+          "max_days": 0.0,
+          "zero_day_detections": 1
+        }
+      }
+    }
+  },
+  "test_frozen": {
+    "always_normal_baseline_primary": {
+      "threshold": null,
+      "total_rows": 61471,
+      "positives": 154,
+      "negatives": 61317,
+      "prevalence_pct": 0.25052,
+      "alerts_flagged": 0,
+      "alerts_pct": 0.0,
+      "alerts_per_1000_user_days": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 154,
+      "tn": 61317,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "pr_auc": 0.002505,
+      "roc_auc": 0.5,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.997495
+    },
+    "always_normal_baseline_sensitivity": {
+      "threshold": null,
+      "total_rows": 61473,
+      "positives": 156,
+      "negatives": 61317,
+      "prevalence_pct": 0.25377,
+      "alerts_flagged": 0,
+      "alerts_pct": 0.0,
+      "alerts_per_1000_user_days": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 156,
+      "tn": 61317,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "pr_auc": 0.002538,
+      "roc_auc": 0.5,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.997462
+    },
+    "primary_excluding_neg1": {
+      "threshold": 0.1569376446750257,
+      "total_rows": 61471,
+      "positives": 154,
+      "negatives": 61317,
+      "prevalence_pct": 0.25052,
+      "alerts_flagged": 44,
+      "alerts_pct": 0.0716,
+      "alerts_per_1000_user_days": 0.716,
+      "tp": 0,
+      "fp": 44,
+      "fn": 154,
+      "tn": 61273,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "pr_auc": 0.011213,
+      "roc_auc": 0.899753,
+      "false_positive_rate": 0.000718,
+      "accuracy": 0.996779
+    },
+    "sensitivity_including_neg1": {
+      "threshold": 0.1569376446750257,
+      "total_rows": 61473,
+      "positives": 156,
+      "negatives": 61317,
+      "prevalence_pct": 0.25377,
+      "alerts_flagged": 44,
+      "alerts_pct": 0.0716,
+      "alerts_per_1000_user_days": 0.716,
+      "tp": 0,
+      "fp": 44,
+      "fn": 156,
+      "tn": 61273,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "pr_auc": 0.011152,
+      "roc_auc": 0.894692,
+      "false_positive_rate": 0.000718,
+      "accuracy": 0.996747
+    },
+    "alert_budgets_reference_only": [
+      {
+        "threshold": 0.10180788955069087,
+        "total_rows": 61471,
+        "positives": 154,
+        "negatives": 61317,
+        "prevalence_pct": 0.25052,
+        "alerts_flagged": 308,
+        "alerts_pct": 0.501,
+        "alerts_per_1000_user_days": 5.01,
+        "tp": 0,
+        "fp": 308,
+        "fn": 154,
+        "tn": 61009,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "pr_auc": 0.011213,
+        "roc_auc": 0.899753,
+        "false_positive_rate": 0.005023,
+        "accuracy": 0.992484,
+        "target_alert_budget_pct": 0.5
+      },
+      {
+        "threshold": 0.07137280197024844,
+        "total_rows": 61471,
+        "positives": 154,
+        "negatives": 61317,
+        "prevalence_pct": 0.25052,
+        "alerts_flagged": 615,
+        "alerts_pct": 1.0005,
+        "alerts_per_1000_user_days": 10.005,
+        "tp": 0,
+        "fp": 615,
+        "fn": 154,
+        "tn": 60702,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "pr_auc": 0.011213,
+        "roc_auc": 0.899753,
+        "false_positive_rate": 0.01003,
+        "accuracy": 0.98749,
+        "target_alert_budget_pct": 1.0
+      },
+      {
+        "threshold": 0.03739188300752593,
+        "total_rows": 61471,
+        "positives": 154,
+        "negatives": 61317,
+        "prevalence_pct": 0.25052,
+        "alerts_flagged": 1230,
+        "alerts_pct": 2.0009,
+        "alerts_per_1000_user_days": 20.009,
+        "tp": 1,
+        "fp": 1229,
+        "fn": 153,
+        "tn": 60088,
+        "precision": 0.000813,
+        "recall": 0.006494,
+        "f1_score": 0.001445,
+        "pr_auc": 0.011213,
+        "roc_auc": 0.899753,
+        "false_positive_rate": 0.020043,
+        "accuracy": 0.977518,
+        "target_alert_budget_pct": 2.0
+      },
+      {
+        "threshold": 0.015717433441358116,
+        "total_rows": 61471,
+        "positives": 154,
+        "negatives": 61317,
+        "prevalence_pct": 0.25052,
+        "alerts_flagged": 1845,
+        "alerts_pct": 3.0014,
+        "alerts_per_1000_user_days": 30.014,
+        "tp": 5,
+        "fp": 1840,
+        "fn": 149,
+        "tn": 59477,
+        "precision": 0.00271,
+        "recall": 0.032468,
+        "f1_score": 0.005003,
+        "pr_auc": 0.011213,
+        "roc_auc": 0.899753,
+        "false_positive_rate": 0.030008,
+        "accuracy": 0.967643,
+        "target_alert_budget_pct": 3.0
+      },
+      {
+        "threshold": -0.01896216866156794,
+        "total_rows": 61471,
+        "positives": 154,
+        "negatives": 61317,
+        "prevalence_pct": 0.25052,
+        "alerts_flagged": 3074,
+        "alerts_pct": 5.0007,
+        "alerts_per_1000_user_days": 50.007,
+        "tp": 14,
+        "fp": 3060,
+        "fn": 140,
+        "tn": 58257,
+        "precision": 0.004554,
+        "recall": 0.090909,
+        "f1_score": 0.008674,
+        "pr_auc": 0.011213,
+        "roc_auc": 0.899753,
+        "false_positive_rate": 0.049905,
+        "accuracy": 0.947943,
+        "target_alert_budget_pct": 5.0
+      },
+      {
+        "threshold": -0.0749462938610237,
+        "total_rows": 61471,
+        "positives": 154,
+        "negatives": 61317,
+        "prevalence_pct": 0.25052,
+        "alerts_flagged": 6148,
+        "alerts_pct": 10.0015,
+        "alerts_per_1000_user_days": 100.015,
+        "tp": 77,
+        "fp": 6071,
+        "fn": 77,
+        "tn": 55246,
+        "precision": 0.012524,
+        "recall": 0.5,
+        "f1_score": 0.024437,
+        "pr_auc": 0.011213,
+        "roc_auc": 0.899753,
+        "false_positive_rate": 0.09901,
+        "accuracy": 0.899985,
+        "target_alert_budget_pct": 10.0
+      }
+    ],
+    "per_label_and_users": {
+      "by_raw_label": {
+        "1": {
+          "rows": 8,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 4,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        },
+        "2": {
+          "rows": 144,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 8,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        },
+        "3": {
+          "rows": 2,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 1,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        },
+        "-1": {
+          "rows": 2,
+          "rows_detected": 0,
+          "row_recall": 0.0,
+          "unique_users": 1,
+          "unique_users_detected": 0,
+          "user_recall": 0.0,
+          "detection_delay_days": null
+        }
+      },
+      "overall_primary_positive_users": {
+        "unique_positive_users": 13,
+        "unique_users_detected": 0,
+        "user_recall": 0.0,
+        "detection_delay_days": null
+      }
+    }
+  },
+  "candidate_comparison": [
+    {
+      "model_name": "baseline_always_normal",
+      "training_mode": "trivial_baseline",
+      "feature_set": "none",
+      "n_features": 0,
+      "train_rows_used": 0,
+      "fit_seconds": 0.0,
+      "val_pr_auc": 0.004194,
+      "val_roc_auc": 0.5,
+      "val_recall_at_1pct_alerts": 0.0,
+      "val_recall_at_2pct_alerts": 0.0,
+      "val_recall_at_5pct_alerts": 0.0,
+      "val_precision_at_2pct_alerts": 0.0,
+      "val_practical_thr": null,
+      "val_practical_f1": 0.0,
+      "val_practical_precision": 0.0,
+      "val_practical_recall": 0.0,
+      "val_practical_fpr": 0.0,
+      "val_practical_alerts_per_1k": 0.0,
+      "val_sens_pr_auc_incl_neg1": 0.004259
+    },
+    {
+      "model_name": "IF_normal_only__full_188",
+      "training_mode": "semi_supervised_normal_only",
+      "feature_set": "config_a_full",
+      "n_features": 188,
+      "train_rows_used": 207596,
+      "fit_seconds": 2.66,
+      "val_pr_auc": 0.015782,
+      "val_roc_auc": 0.872498,
+      "val_recall_at_1pct_alerts": 0.007843,
+      "val_recall_at_2pct_alerts": 0.011765,
+      "val_recall_at_5pct_alerts": 0.043137,
+      "val_precision_at_2pct_alerts": 0.002465,
+      "val_practical_thr": 0.161368,
+      "val_practical_f1": 0.013746,
+      "val_practical_precision": 0.055556,
+      "val_practical_recall": 0.007843,
+      "val_practical_fpr": 0.000561,
+      "val_practical_alerts_per_1k": 0.592,
+      "val_sens_pr_auc_incl_neg1": 0.015757
+    },
+    {
+      "model_name": "IF_unsupervised__full_188",
+      "training_mode": "fully_unsupervised_all_train",
+      "feature_set": "config_a_full",
+      "n_features": 188,
+      "train_rows_used": 208167,
+      "fit_seconds": 2.21,
+      "val_pr_auc": 0.016017,
+      "val_roc_auc": 0.87691,
+      "val_recall_at_1pct_alerts": 0.007843,
+      "val_recall_at_2pct_alerts": 0.011765,
+      "val_recall_at_5pct_alerts": 0.058824,
+      "val_precision_at_2pct_alerts": 0.002465,
+      "val_practical_thr": 0.171703,
+      "val_practical_f1": 0.01476,
+      "val_practical_precision": 0.125,
+      "val_practical_recall": 0.007843,
+      "val_practical_fpr": 0.000231,
+      "val_practical_alerts_per_1k": 0.263,
+      "val_sens_pr_auc_incl_neg1": 0.015991
+    },
+    {
+      "model_name": "IF_normal_only__no_tenure_179",
+      "training_mode": "semi_supervised_normal_only",
+      "feature_set": "config_a_no_tenure",
+      "n_features": 179,
+      "train_rows_used": 207596,
+      "fit_seconds": 2.39,
+      "val_pr_auc": 0.015107,
+      "val_roc_auc": 0.872864,
+      "val_recall_at_1pct_alerts": 0.011765,
+      "val_recall_at_2pct_alerts": 0.019608,
+      "val_recall_at_5pct_alerts": 0.05098,
+      "val_precision_at_2pct_alerts": 0.004108,
+      "val_practical_thr": 0.15667,
+      "val_practical_f1": 0.012308,
+      "val_practical_precision": 0.028571,
+      "val_practical_recall": 0.007843,
+      "val_practical_fpr": 0.001123,
+      "val_practical_alerts_per_1k": 1.151,
+      "val_sens_pr_auc_incl_neg1": 0.015114
+    },
+    {
+      "model_name": "IF_unsupervised__no_tenure_179",
+      "training_mode": "fully_unsupervised_all_train",
+      "feature_set": "config_a_no_tenure",
+      "n_features": 179,
+      "train_rows_used": 208167,
+      "fit_seconds": 2.22,
+      "val_pr_auc": 0.015262,
+      "val_roc_auc": 0.873102,
+      "val_recall_at_1pct_alerts": 0.007843,
+      "val_recall_at_2pct_alerts": 0.019608,
+      "val_recall_at_5pct_alerts": 0.035294,
+      "val_precision_at_2pct_alerts": 0.004108,
+      "val_practical_thr": 0.171297,
+      "val_practical_f1": 0.013841,
+      "val_practical_precision": 0.058824,
+      "val_practical_recall": 0.007843,
+      "val_practical_fpr": 0.000528,
+      "val_practical_alerts_per_1k": 0.559,
+      "val_sens_pr_auc_incl_neg1": 0.015268
+    },
+    {
+      "model_name": "IF_normal_only__current_day_70",
+      "training_mode": "semi_supervised_normal_only",
+      "feature_set": "config_a_current_day_only",
+      "n_features": 70,
+      "train_rows_used": 207596,
+      "fit_seconds": 2.0,
+      "val_pr_auc": 0.014478,
+      "val_roc_auc": 0.846668,
+      "val_recall_at_1pct_alerts": 0.031373,
+      "val_recall_at_2pct_alerts": 0.05098,
+      "val_recall_at_5pct_alerts": 0.137255,
+      "val_precision_at_2pct_alerts": 0.010682,
+      "val_practical_thr": -0.005423,
+      "val_practical_f1": 0.021257,
+      "val_practical_precision": 0.011521,
+      "val_practical_recall": 0.137255,
+      "val_practical_fpr": 0.049593,
+      "val_practical_alerts_per_1k": 49.961,
+      "val_sens_pr_auc_incl_neg1": 0.014437
+    },
+    {
+      "model_name": "IF_normal_only__no_tenure_ms1024",
+      "training_mode": "semi_supervised_normal_only",
+      "feature_set": "config_a_no_tenure",
+      "n_features": 179,
+      "train_rows_used": 207596,
+      "fit_seconds": 13.14,
+      "val_pr_auc": 0.01645,
+      "val_roc_auc": 0.874261,
+      "val_recall_at_1pct_alerts": 0.011765,
+      "val_recall_at_2pct_alerts": 0.019608,
+      "val_recall_at_5pct_alerts": 0.070588,
+      "val_precision_at_2pct_alerts": 0.004108,
+      "val_practical_thr": 0.156938,
+      "val_practical_f1": 0.01487,
+      "val_practical_precision": 0.142857,
+      "val_practical_recall": 0.007843,
+      "val_practical_fpr": 0.000198,
+      "val_practical_alerts_per_1k": 0.23,
+      "val_sens_pr_auc_incl_neg1": 0.016426
+    },
+    {
+      "model_name": "IF_normal_only__full_ms1024",
+      "training_mode": "semi_supervised_normal_only",
+      "feature_set": "config_a_full",
+      "n_features": 188,
+      "train_rows_used": 207596,
+      "fit_seconds": 13.45,
+      "val_pr_auc": 0.014927,
+      "val_roc_auc": 0.870268,
+      "val_recall_at_1pct_alerts": 0.007843,
+      "val_recall_at_2pct_alerts": 0.015686,
+      "val_recall_at_5pct_alerts": 0.05098,
+      "val_precision_at_2pct_alerts": 0.003287,
+      "val_practical_thr": 0.155502,
+      "val_practical_f1": 0.014337,
+      "val_practical_precision": 0.083333,
+      "val_practical_recall": 0.007843,
+      "val_practical_fpr": 0.000363,
+      "val_practical_alerts_per_1k": 0.395,
+      "val_sens_pr_auc_incl_neg1": 0.014907
+    }
+  ],
+  "sample_flagged_test_explanations_top15": [
+    {
+      "rank": 1,
+      "user": 150,
+      "starttime": 1297396800,
+      "date_utc": "2011-02-11",
+      "insider": 0,
+      "anomaly_score": 0.202832,
+      "primary_reason": "After-hours events (39, 18.8% of day) are 2.3\u03c3 above prior mean (15.67).",
+      "top_indicators": [
+        {
+          "indicator": "elevated_after_hours_activity",
+          "category": "after_hours_activity",
+          "current_value": 39.0,
+          "baseline_value": 15.666,
+          "deviation_score": 2.263,
+          "summary": "After-hours events (39, 18.8% of day) are 2.3\u03c3 above prior mean (15.67).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "after_hours_usb_activity",
+          "category": "after_hours_activity",
+          "current_value": 5.0,
+          "baseline_value": 2.295,
+          "deviation_score": 2.097,
+          "summary": "After-hours USB events (5) are 2.1\u03c3 above prior mean (2.29).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 56.0,
+          "baseline_value": 40.675,
+          "deviation_score": 2.076,
+          "summary": "Same-day USB (14) and file (42) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "after_hours_file_activity",
+          "category": "after_hours_activity",
+          "current_value": 19.0,
+          "baseline_value": 6.209,
+          "deviation_score": 2.045,
+          "summary": "After-hours file events (19) are 2.0\u03c3 above prior mean (6.21).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "executable_file_activity",
+          "category": "file_activity",
+          "current_value": 1.0,
+          "baseline_value": 0.0,
+          "deviation_score": 2.0,
+          "summary": "Observed 1 executable file event(s) (rare signal).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "user": 150,
+      "starttime": 1297310400,
+      "date_utc": "2011-02-10",
+      "insider": 0,
+      "anomaly_score": 0.19848,
+      "primary_reason": "After-hours file events (27) are 3.4\u03c3 above prior mean (6.14).",
+      "top_indicators": [
+        {
+          "indicator": "after_hours_file_activity",
+          "category": "after_hours_activity",
+          "current_value": 27.0,
+          "baseline_value": 6.14,
+          "deviation_score": 3.393,
+          "summary": "After-hours file events (27) are 3.4\u03c3 above prior mean (6.14).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 53.0,
+          "baseline_value": 29.226,
+          "deviation_score": 3.25,
+          "summary": "File event count (53) is 3.3\u03c3 above personal prior mean (29.23).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_document_file_activity",
+          "category": "file_activity",
+          "current_value": 45.0,
+          "baseline_value": 24.518,
+          "deviation_score": 3.139,
+          "summary": "Document file count (45) is 3.1\u03c3 above prior mean (24.52); no sensitivity tier available.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "elevated_after_hours_activity",
+          "category": "after_hours_activity",
+          "current_value": 43.0,
+          "baseline_value": 15.575,
+          "deviation_score": 2.687,
+          "summary": "After-hours events (43, 20.0% of day) are 2.7\u03c3 above prior mean (15.57).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 66.0,
+          "baseline_value": 40.591,
+          "deviation_score": 2.604,
+          "summary": "Same-day USB (13) and file (53) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "user": 150,
+      "starttime": 1297828800,
+      "date_utc": "2011-02-16",
+      "insider": 0,
+      "anomaly_score": 0.188136,
+      "primary_reason": "Job-site HTTP visits (8) are 1.6\u03c3 above prior mean (2.03).",
+      "top_indicators": [
+        {
+          "indicator": "unusual_job_site_activity",
+          "category": "cloud_and_web",
+          "current_value": 8.0,
+          "baseline_value": 2.033,
+          "deviation_score": 1.584,
+          "summary": "Job-site HTTP visits (8) are 1.6\u03c3 above prior mean (2.03).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourfile",
+          "category": "rolling_trend",
+          "current_value": 15.0,
+          "baseline_value": 7.565,
+          "deviation_score": 0.983,
+          "summary": "Prior 7d mean after-hours file count (15.00) increased vs prior 30d mean (7.57, +7.43/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 45.0,
+          "baseline_value": 40.728,
+          "deviation_score": 0.859,
+          "summary": "Same-day USB (13) and file (32) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourallact",
+          "category": "rolling_trend",
+          "current_value": 32.2,
+          "baseline_value": 18.261,
+          "deviation_score": 0.763,
+          "summary": "Prior 7d mean after-hours total events (32.20) increased vs prior 30d mean (18.26, +13.94/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourusb",
+          "category": "rolling_trend",
+          "current_value": 4.0,
+          "baseline_value": 2.565,
+          "deviation_score": 0.559,
+          "summary": "Prior 7d mean after-hours USB count (4.00) increased vs prior 30d mean (2.57, +1.43/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "user": 150,
+      "starttime": 1297656000,
+      "date_utc": "2011-02-14",
+      "insider": 0,
+      "anomaly_score": 0.187569,
+      "primary_reason": "Prior 7d mean after-hours file count (15.80) increased vs prior 30d mean (7.57, +8.23/day).",
+      "top_indicators": [
+        {
+          "indicator": "rising_trend_n_afterhourfile",
+          "category": "rolling_trend",
+          "current_value": 15.8,
+          "baseline_value": 7.571,
+          "deviation_score": 1.087,
+          "summary": "Prior 7d mean after-hours file count (15.80) increased vs prior 30d mean (7.57, +8.23/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourallact",
+          "category": "rolling_trend",
+          "current_value": 31.0,
+          "baseline_value": 17.667,
+          "deviation_score": 0.755,
+          "summary": "Prior 7d mean after-hours total events (31.00) increased vs prior 30d mean (17.67, +13.33/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourusb",
+          "category": "rolling_trend",
+          "current_value": 3.8,
+          "baseline_value": 2.476,
+          "deviation_score": 0.535,
+          "summary": "Prior 7d mean after-hours USB count (3.80) increased vs prior 30d mean (2.48, +1.32/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "user": 150,
+      "starttime": 1298952000,
+      "date_utc": "2011-03-01",
+      "insider": 0,
+      "anomaly_score": 0.186889,
+      "primary_reason": "n_email (6.0) is 3.0\u03c3 below personal prior mean (10.51).",
+      "top_indicators": [
+        {
+          "indicator": "email_count_deviation",
+          "category": "personal_baseline_deviation",
+          "current_value": 6.0,
+          "baseline_value": 10.514,
+          "deviation_score": 2.988,
+          "summary": "n_email (6.0) is 3.0\u03c3 below personal prior mean (10.51).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "executable_file_activity",
+          "category": "file_activity",
+          "current_value": 2.0,
+          "baseline_value": 0.0,
+          "deviation_score": 2.5,
+          "summary": "Observed 2 executable file event(s) (rare signal).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "user": 150,
+      "starttime": 1297915200,
+      "date_utc": "2011-02-17",
+      "insider": 0,
+      "anomaly_score": 0.186405,
+      "primary_reason": "Prior 7d mean after-hours file count (14.00) increased vs prior 30d mean (7.30, +6.70/day).",
+      "top_indicators": [
+        {
+          "indicator": "rising_trend_n_afterhourfile",
+          "category": "rolling_trend",
+          "current_value": 14.0,
+          "baseline_value": 7.304,
+          "deviation_score": 0.917,
+          "summary": "Prior 7d mean after-hours file count (14.00) increased vs prior 30d mean (7.30, +6.70/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourallact",
+          "category": "rolling_trend",
+          "current_value": 30.4,
+          "baseline_value": 17.826,
+          "deviation_score": 0.705,
+          "summary": "Prior 7d mean after-hours total events (30.40) increased vs prior 30d mean (17.83, +12.57/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 43.0,
+          "baseline_value": 40.742,
+          "deviation_score": 0.695,
+          "summary": "Same-day USB (13) and file (30) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourusb",
+          "category": "rolling_trend",
+          "current_value": 3.8,
+          "baseline_value": 2.522,
+          "deviation_score": 0.507,
+          "summary": "Prior 7d mean after-hours USB count (3.80) increased vs prior 30d mean (2.52, +1.28/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "user": 150,
+      "starttime": 1303095600,
+      "date_utc": "2011-04-18",
+      "insider": 0,
+      "anomaly_score": 0.186118,
+      "primary_reason": "File event count (45) is 2.1\u03c3 above personal prior mean (29.50).",
+      "top_indicators": [
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 45.0,
+          "baseline_value": 29.499,
+          "deviation_score": 2.084,
+          "summary": "File event count (45) is 2.1\u03c3 above personal prior mean (29.50).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "executable_file_activity",
+          "category": "file_activity",
+          "current_value": 1.0,
+          "baseline_value": 0.0,
+          "deviation_score": 2.0,
+          "summary": "Observed 1 executable file event(s) (rare signal).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "after_hours_file_activity",
+          "category": "after_hours_activity",
+          "current_value": 18.0,
+          "baseline_value": 6.313,
+          "deviation_score": 1.901,
+          "summary": "After-hours file events (18) are 1.9\u03c3 above prior mean (6.31).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 58.0,
+          "baseline_value": 40.917,
+          "deviation_score": 1.879,
+          "summary": "Same-day USB (13) and file (45) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_document_file_activity",
+          "category": "file_activity",
+          "current_value": 36.0,
+          "baseline_value": 24.775,
+          "deviation_score": 1.695,
+          "summary": "Document file count (36) is 1.7\u03c3 above prior mean (24.77); no sensitivity tier available.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "user": 150,
+      "starttime": 1299038400,
+      "date_utc": "2011-03-02",
+      "insider": 0,
+      "anomaly_score": 0.182583,
+      "primary_reason": "Mean USB session duration (5566s) is 4.9\u03c3 above prior mean (710s).",
+      "top_indicators": [
+        {
+          "indicator": "unusual_usb_duration",
+          "category": "usb_activity",
+          "current_value": 5566.25,
+          "baseline_value": 709.632,
+          "deviation_score": 4.871,
+          "summary": "Mean USB session duration (5566s) is 4.9\u03c3 above prior mean (710s).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_document_file_activity",
+          "category": "file_activity",
+          "current_value": 43.0,
+          "baseline_value": 24.687,
+          "deviation_score": 2.757,
+          "summary": "Document file count (43) is 2.8\u03c3 above prior mean (24.69); no sensitivity tier available.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 47.0,
+          "baseline_value": 29.456,
+          "deviation_score": 2.352,
+          "summary": "File event count (47) is 2.4\u03c3 above personal prior mean (29.46).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 59.0,
+          "baseline_value": 40.839,
+          "deviation_score": 1.656,
+          "summary": "Same-day USB (12) and file (47) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "user": 150,
+      "starttime": 1300935600,
+      "date_utc": "2011-03-24",
+      "insider": 0,
+      "anomaly_score": 0.18132,
+      "primary_reason": "Observed 1 executable file event(s) (rare signal).",
+      "top_indicators": [
+        {
+          "indicator": "executable_file_activity",
+          "category": "file_activity",
+          "current_value": 1.0,
+          "baseline_value": 0.0,
+          "deviation_score": 2.0,
+          "summary": "Observed 1 executable file event(s) (rare signal).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "elevated_after_hours_activity",
+          "category": "after_hours_activity",
+          "current_value": 36.0,
+          "baseline_value": 16.024,
+          "deviation_score": 1.962,
+          "summary": "After-hours events (36, 18.1% of day) are 2.0\u03c3 above prior mean (16.02).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "after_hours_file_activity",
+          "category": "after_hours_activity",
+          "current_value": 18.0,
+          "baseline_value": 6.312,
+          "deviation_score": 1.901,
+          "summary": "After-hours file events (18) are 1.9\u03c3 above prior mean (6.31).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 48.0,
+          "baseline_value": 40.931,
+          "deviation_score": 1.08,
+          "summary": "Same-day USB (13) and file (35) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "user": 150,
+      "starttime": 1298260800,
+      "date_utc": "2011-02-21",
+      "insider": 0,
+      "anomaly_score": 0.180586,
+      "primary_reason": "Document file count (45) is 3.1\u03c3 above prior mean (24.60); no sensitivity tier available.",
+      "top_indicators": [
+        {
+          "indicator": "increased_document_file_activity",
+          "category": "file_activity",
+          "current_value": 45.0,
+          "baseline_value": 24.601,
+          "deviation_score": 3.098,
+          "summary": "Document file count (45) is 3.1\u03c3 above prior mean (24.60); no sensitivity tier available.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 51.0,
+          "baseline_value": 29.338,
+          "deviation_score": 2.923,
+          "summary": "File event count (51) is 2.9\u03c3 above personal prior mean (29.34).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "overall_activity_deviation",
+          "category": "personal_baseline_deviation",
+          "current_value": 215.0,
+          "baseline_value": 184.984,
+          "deviation_score": 2.483,
+          "summary": "n_allact (215.0) is 2.5\u03c3 above personal prior mean (184.98).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 64.0,
+          "baseline_value": 40.721,
+          "deviation_score": 2.394,
+          "summary": "Same-day USB (13) and file (51) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "after_hours_file_activity",
+          "category": "after_hours_activity",
+          "current_value": 17.0,
+          "baseline_value": 6.26,
+          "deviation_score": 1.713,
+          "summary": "After-hours file events (17) are 1.7\u03c3 above prior mean (6.26).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "user": 844,
+      "starttime": 1300935600,
+      "date_utc": "2011-03-24",
+      "insider": 0,
+      "anomaly_score": 0.179851,
+      "primary_reason": "n_email (0.0) is 7.6\u03c3 below personal prior mean (17.37).",
+      "top_indicators": [
+        {
+          "indicator": "email_count_deviation",
+          "category": "personal_baseline_deviation",
+          "current_value": 0.0,
+          "baseline_value": 17.366,
+          "deviation_score": 7.562,
+          "summary": "n_email (0.0) is 7.6\u03c3 below personal prior mean (17.37).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "overall_activity_deviation",
+          "category": "personal_baseline_deviation",
+          "current_value": 236.0,
+          "baseline_value": 252.223,
+          "deviation_score": 4.185,
+          "summary": "n_allact (236.0) is 4.2\u03c3 below personal prior mean (252.22).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "unusual_job_site_activity",
+          "category": "cloud_and_web",
+          "current_value": 64.0,
+          "baseline_value": 17.003,
+          "deviation_score": 4.029,
+          "summary": "Job-site HTTP visits (64) are 4.0\u03c3 above prior mean (17.00).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "after_hours_file_activity",
+          "category": "after_hours_activity",
+          "current_value": 10.0,
+          "baseline_value": 1.8,
+          "deviation_score": 2.487,
+          "summary": "After-hours file events (10) are 2.5\u03c3 above prior mean (1.80).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "user": 150,
+      "starttime": 1305514800,
+      "date_utc": "2011-05-16",
+      "insider": 0,
+      "anomaly_score": 0.178228,
+      "primary_reason": "Observed 2 executable file event(s) (rare signal).",
+      "top_indicators": [
+        {
+          "indicator": "executable_file_activity",
+          "category": "file_activity",
+          "current_value": 2.0,
+          "baseline_value": 0.0,
+          "deviation_score": 2.5,
+          "summary": "Observed 2 executable file event(s) (rare signal).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 59.0,
+          "baseline_value": 41.008,
+          "deviation_score": 2.256,
+          "summary": "Same-day USB (14) and file (45) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "elevated_after_hours_activity",
+          "category": "after_hours_activity",
+          "current_value": 38.0,
+          "baseline_value": 16.038,
+          "deviation_score": 2.166,
+          "summary": "After-hours events (38, 18.0% of day) are 2.2\u03c3 above prior mean (16.04).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "overall_activity_deviation",
+          "category": "personal_baseline_deviation",
+          "current_value": 211.0,
+          "baseline_value": 185.438,
+          "deviation_score": 2.119,
+          "summary": "n_allact (211.0) is 2.1\u03c3 above personal prior mean (185.44).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 45.0,
+          "baseline_value": 29.591,
+          "deviation_score": 2.066,
+          "summary": "File event count (45) is 2.1\u03c3 above personal prior mean (29.59).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "user": 150,
+      "starttime": 1305082800,
+      "date_utc": "2011-05-11",
+      "insider": 0,
+      "anomaly_score": 0.176459,
+      "primary_reason": "Observed 1 executable file event(s) (rare signal).",
+      "top_indicators": [
+        {
+          "indicator": "executable_file_activity",
+          "category": "file_activity",
+          "current_value": 1.0,
+          "baseline_value": 0.0,
+          "deviation_score": 2.0,
+          "summary": "Observed 1 executable file event(s) (rare signal).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 55.0,
+          "baseline_value": 40.986,
+          "deviation_score": 1.938,
+          "summary": "Same-day USB (14) and file (41) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "unusual_usb_count",
+          "category": "usb_activity",
+          "current_value": 14.0,
+          "baseline_value": 11.415,
+          "deviation_score": 1.698,
+          "summary": "USB activity count (14) is 1.7\u03c3 above personal prior mean (11.41).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 41.0,
+          "baseline_value": 29.572,
+          "deviation_score": 1.532,
+          "summary": "File event count (41) is 1.5\u03c3 above personal prior mean (29.57).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "user": 150,
+      "starttime": 1297742400,
+      "date_utc": "2011-02-15",
+      "insider": 0,
+      "anomaly_score": 0.173432,
+      "primary_reason": "Prior 7d mean after-hours file count (16.00) increased vs prior 30d mean (7.82, +8.18/day).",
+      "top_indicators": [
+        {
+          "indicator": "rising_trend_n_afterhourfile",
+          "category": "rolling_trend",
+          "current_value": 16.0,
+          "baseline_value": 7.818,
+          "deviation_score": 1.047,
+          "summary": "Prior 7d mean after-hours file count (16.00) increased vs prior 30d mean (7.82, +8.18/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourallact",
+          "category": "rolling_trend",
+          "current_value": 32.8,
+          "baseline_value": 18.182,
+          "deviation_score": 0.804,
+          "summary": "Prior 7d mean after-hours total events (32.80) increased vs prior 30d mean (18.18, +14.62/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 37.0,
+          "baseline_value": 40.74,
+          "deviation_score": 0.647,
+          "summary": "Same-day USB (13) and file (24) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "rising_trend_n_afterhourusb",
+          "category": "rolling_trend",
+          "current_value": 4.0,
+          "baseline_value": 2.5,
+          "deviation_score": 0.6,
+          "summary": "Prior 7d mean after-hours USB count (4.00) increased vs prior 30d mean (2.50, +1.50/day).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "user": 150,
+      "starttime": 1304996400,
+      "date_utc": "2011-05-10",
+      "insider": 0,
+      "anomaly_score": 0.173301,
+      "primary_reason": "Document file count (44) is 2.9\u03c3 above prior mean (24.78); no sensitivity tier available.",
+      "top_indicators": [
+        {
+          "indicator": "increased_document_file_activity",
+          "category": "file_activity",
+          "current_value": 44.0,
+          "baseline_value": 24.777,
+          "deviation_score": 2.93,
+          "summary": "Document file count (44) is 2.9\u03c3 above prior mean (24.78); no sensitivity tier available.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "increased_file_activity",
+          "category": "file_activity",
+          "current_value": 49.0,
+          "baseline_value": 29.519,
+          "deviation_score": 2.633,
+          "summary": "File event count (49) is 2.6\u03c3 above personal prior mean (29.52).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "usb_file_same_day_coactivity",
+          "category": "file_activity",
+          "current_value": 63.0,
+          "baseline_value": 40.927,
+          "deviation_score": 2.604,
+          "summary": "Same-day USB (14) and file (49) activity combined.",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "overall_activity_deviation",
+          "category": "personal_baseline_deviation",
+          "current_value": 215.0,
+          "baseline_value": 185.321,
+          "deviation_score": 2.48,
+          "summary": "n_allact (215.0) is 2.5\u03c3 above personal prior mean (185.32).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        },
+        {
+          "indicator": "unusual_usb_count",
+          "category": "usb_activity",
+          "current_value": 14.0,
+          "baseline_value": 11.408,
+          "deviation_score": 1.707,
+          "summary": "USB activity count (14) is 1.7\u03c3 above personal prior mean (11.41).",
+          "attribution_method": "heuristic_behavioral_evidence"
+        }
+      ]
+    }
+  ]
+}

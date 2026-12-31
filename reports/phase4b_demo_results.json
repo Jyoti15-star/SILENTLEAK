@@ -1,0 +1,1118 @@
+{
+  "generated_at_utc": "2026-12-29T15:03:04.392732+00:00",
+  "inputs_unchanged_from_phase4": true,
+  "demo_scenarios": {
+    "disclaimer": "Synthetic demonstration scenarios only. Do NOT interpret these results as independent real-world accuracy. All contextual metadata fields are SIMULATED.",
+    "scenario_count": 7,
+    "scenarios": [
+      {
+        "scenario_name": "1_normal_employee_behavior",
+        "description": "Consistent normal daily activity within personal baseline; trusted managed device.",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": false,
+        "sequence_length_days": 21,
+        "final_day_inference": {
+          "supervised_threat_score": 5e-05,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.17998,
+          "isolation_forest_norm_score": 0.0004
+        },
+        "slow_leak": {
+          "slow_leak_score": 0.0,
+          "slow_leak_alert": false,
+          "persistence_score": 0.0,
+          "cumulative_deviation_score": 0.0,
+          "trend_score": 0.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 20,
+              "missing_days": 10,
+              "elevated_days": 0
+            }
+          },
+          "signals_triggered": []
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "transfer_volume_bytes": 1200000,
+          "file_sensitivity": "internal",
+          "destination_trust": "internal",
+          "device_trust": "managed_compliant",
+          "authorized_sharing": true
+        },
+        "exposure": {
+          "available": true,
+          "total_transferred_bytes": 1200000.0,
+          "potential_unauthorized_exposure_bytes": 0.0,
+          "estimated_exposure_bytes": 0.0,
+          "sensitivity_weighted_exposure_bytes": 0.0,
+          "status": "authorized_transfer_no_unauthorized_exposure",
+          "note": "Transfer is marked authorized; NOT counted as unauthorized/leaked data. Heuristic metadata only (SIMULATED).",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 1.51,
+          "risk_score": 1.51,
+          "risk_band": "Low",
+          "escalation_applied": false,
+          "escalation_reasons": [],
+          "triggered_rule_ids": [],
+          "components": {
+            "supervised_behavioral_signal": 0.01,
+            "isolation_forest_anomaly_signal": 0.04,
+            "slow_leak_persistence_signal": 0.0,
+            "contextual_risk_signal": 10.0
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "baseline_within_range",
+              "message": "No dominant univariate threshold breach observed; secondary anomaly signal did not trigger an alert."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] total transferre",
+              "message": "[SIMULATED] Total transferred volume: 1,200,000 bytes of 'internal' data (marked authorized; potential unauthorized exposure = 0 bytes)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'internal'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'managed_compliant'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] activity flagged",
+              "message": "[SIMULATED] Activity flagged as authorized sharing/business transfer."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "authorized_control",
+              "message": "Authorized business transfer to trusted destination on managed device (no positive ML alert, no network alert) \u2014 not escalated due to transfer volume alone."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "Low",
+          "recommended_actions": [
+            "Continue monitoring (no escalation required)."
+          ],
+          "requires_analyst_approval": false,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      },
+      {
+        "scenario_name": "2_sudden_confidential_file_transfer",
+        "description": "Abrupt off-hours spike in file archiving, USB usage, and cloud uploads to untrusted destination.",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": false,
+        "sequence_length_days": 21,
+        "final_day_inference": {
+          "supervised_threat_score": 0.06644,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.01515,
+          "isolation_forest_norm_score": 0.6361
+        },
+        "slow_leak": {
+          "slow_leak_score": 0.0,
+          "slow_leak_alert": false,
+          "persistence_score": 0.0,
+          "cumulative_deviation_score": 0.0,
+          "trend_score": 0.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 20,
+              "missing_days": 10,
+              "elevated_days": 0
+            }
+          },
+          "signals_triggered": [
+            "Current file_activity=32.00 vs prior mean=2.00 (15.0\u03c3).",
+            "Current usb_activity=6.00 vs prior mean=0.00 (6.0\u03c3).",
+            "Current cloud_web=12.00 vs prior mean=0.00 (15.0\u03c3).",
+            "Current after_hours=42.00 vs prior mean=4.50 (15.0\u03c3)."
+          ]
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "transfer_volume_bytes": 420000000,
+          "file_sensitivity": "confidential",
+          "destination_trust": "untrusted",
+          "device_trust": "managed_compliant",
+          "authorized_sharing": false
+        },
+        "exposure": {
+          "available": true,
+          "total_transferred_bytes": 420000000.0,
+          "potential_unauthorized_exposure_bytes": 420000000.0,
+          "estimated_exposure_bytes": 420000000.0,
+          "sensitivity_weighted_exposure_bytes": 315000000.0,
+          "status": "estimated_from_simulated_metadata",
+          "note": "Sensitivity-weighted exposure is a heuristic quantity based on transfer volume and sensitivity tier \u2014 NOT actual confirmed stolen bytes.",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 22.02,
+          "risk_score": 75.0,
+          "risk_band": "Critical",
+          "escalation_applied": true,
+          "escalation_reasons": [
+            "Unexpected 'confidential' transfer to 'untrusted' destination corroborated by elevated behavioral ML signal."
+          ],
+          "triggered_rule_ids": [
+            "R2_UNAUTH_SENSITIVE_UNTRUSTED_DEST"
+          ],
+          "components": {
+            "supervised_behavioral_signal": 6.64,
+            "isolation_forest_anomaly_signal": 63.61,
+            "slow_leak_persistence_signal": 0.0,
+            "contextual_risk_signal": 63.25
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "slow_leak_current",
+              "message": "[Slow-Leak] Current file_activity=32.00 vs prior mean=2.00 (15.0\u03c3)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "after_hours_activity",
+              "message": "After-hours file events (18) are 12.0\u03c3 above prior mean (0.00)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "file_activity",
+              "message": "Same-day USB (6) and file (32) activity combined."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] total transferre",
+              "message": "[SIMULATED] Total transferred volume: 420,000,000 bytes of 'confidential' data; heuristic sensitivity-weighted exposure: 315,000,000 bytes (not confirmed stolen)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'untrusted'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'managed_compliant'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] unexpected/unaut",
+              "message": "[SIMULATED] Unexpected/unauthorized sharing indicator present."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "Critical",
+          "recommended_actions": [
+            "Notify security analyst immediately (priority queue).",
+            "Review destination, device, and account activity immediately.",
+            "Request additional out-of-band user/manager verification.",
+            "Recommend temporary restriction or simulated quarantine for analyst approval."
+          ],
+          "requires_analyst_approval": true,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      },
+      {
+        "scenario_name": "3_gradual_low_volume_exfiltration",
+        "description": "Slow, steady 12-day ramp-up in file, USB, cloud, and attachment activity designed to stay subtle daily.",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": false,
+        "sequence_length_days": 22,
+        "final_day_inference": {
+          "supervised_threat_score": 0.007,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.11021,
+          "isolation_forest_norm_score": 0.2695
+        },
+        "slow_leak": {
+          "slow_leak_score": 97.33,
+          "slow_leak_alert": true,
+          "persistence_score": 93.33,
+          "cumulative_deviation_score": 100.0,
+          "trend_score": 100.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 7
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 11
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 21,
+              "missing_days": 9,
+              "elevated_days": 11
+            }
+          },
+          "signals_triggered": [
+            "Current file_activity=17.20 vs prior mean=6.19 (2.2\u03c3).",
+            "Current usb_activity=4.00 vs prior mean=1.24 (1.9\u03c3).",
+            "Current external_email=3.10 vs prior mean=1.14 (2.1\u03c3).",
+            "Current cloud_web=6.00 vs prior mean=1.71 (2.1\u03c3).",
+            "Current after_hours=31.00 vs prior mean=12.10 (2.2\u03c3).",
+            "Rising 7d vs 30d trend in file_activity: prior 7d mean=12.40 vs prior 30d mean=6.19 (+1.25\u03c3).",
+            "Rising 7d vs 30d trend in usb_activity: prior 7d mean=3.00 vs prior 30d mean=1.24 (+1.22\u03c3).",
+            "Rising 7d vs 30d trend in external_email: prior 7d mean=2.30 vs prior 30d mean=1.14 (+1.23\u03c3).",
+            "Rising 7d vs 30d trend in cloud_web: prior 7d mean=4.29 vs prior 30d mean=1.71 (+1.25\u03c3).",
+            "Rising 7d vs 30d trend in after_hours: prior 7d mean=23.00 vs prior 30d mean=12.10 (+1.24\u03c3).",
+            "Repeated elevated days: 7/7 (7d), 11/21 (30d)."
+          ]
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "transfer_volume_bytes": 180000000,
+          "file_sensitivity": "restricted",
+          "destination_trust": "unknown",
+          "device_trust": "managed_unverified",
+          "authorized_sharing": false
+        },
+        "exposure": {
+          "available": true,
+          "total_transferred_bytes": 180000000.0,
+          "potential_unauthorized_exposure_bytes": 180000000.0,
+          "estimated_exposure_bytes": 180000000.0,
+          "sensitivity_weighted_exposure_bytes": 180000000.0,
+          "status": "estimated_from_simulated_metadata",
+          "note": "Sensitivity-weighted exposure is a heuristic quantity based on transfer volume and sensitivity tier \u2014 NOT actual confirmed stolen bytes.",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 37.73,
+          "risk_score": 62.0,
+          "risk_band": "High",
+          "escalation_applied": true,
+          "escalation_reasons": [
+            "Actionable persistent slow-leak evidence (score 97.3, multi-channel corroboration) with untrusted/unauthorized context.",
+            "Unexpected 'restricted' sharing triggers verification even when behavioral ML scores are low."
+          ],
+          "triggered_rule_ids": [
+            "R4_PERSISTENT_SLOW_LEAK_CORROBORATED",
+            "R6_UNEXPECTED_SENSITIVE_SHARING"
+          ],
+          "components": {
+            "supervised_behavioral_signal": 0.7,
+            "isolation_forest_anomaly_signal": 26.95,
+            "slow_leak_persistence_signal": 97.33,
+            "contextual_risk_signal": 60.25
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "slow_leak_current",
+              "message": "[Slow-Leak] Current file_activity=17.20 vs prior mean=6.19 (2.2\u03c3)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "file_activity",
+              "message": "File event count (17) is 4.8\u03c3 above personal prior mean (0.00)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "cloud_and_web",
+              "message": "Cloud-category HTTP visits (6) are 4.7\u03c3 above prior mean (0.00); no domain trust score available."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "usb_activity",
+              "message": "USB activity count (4) is 4.2\u03c3 above personal prior mean (0.00)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] total transferre",
+              "message": "[SIMULATED] Total transferred volume: 180,000,000 bytes of 'restricted' data; heuristic sensitivity-weighted exposure: 180,000,000 bytes (not confirmed stolen)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'unknown'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'managed_unverified'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] unexpected/unaut",
+              "message": "[SIMULATED] Unexpected/unauthorized sharing indicator present."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "High",
+          "recommended_actions": [
+            "Notify security analyst for triage.",
+            "Review destination and account activity across recent 7\u201330 days.",
+            "Request additional verification (MFA / business justification).",
+            "Recommend temporary restriction for analyst approval (simulated only)."
+          ],
+          "requires_analyst_approval": true,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      },
+      {
+        "scenario_name": "4_potentially_compromised_account",
+        "description": "Weekend off-hours login burst from suspected compromised device with mass external email attachments.",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": false,
+        "sequence_length_days": 21,
+        "final_day_inference": {
+          "supervised_threat_score": 0.00062,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.09382,
+          "isolation_forest_norm_score": 0.3327
+        },
+        "slow_leak": {
+          "slow_leak_score": 0.0,
+          "slow_leak_alert": false,
+          "persistence_score": 0.0,
+          "cumulative_deviation_score": 0.0,
+          "trend_score": 0.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 20,
+              "missing_days": 10,
+              "elevated_days": 0
+            }
+          },
+          "signals_triggered": [
+            "Current external_email=2.80 vs prior mean=0.30 (4.2\u03c3).",
+            "Current after_hours=88.00 vs prior mean=4.50 (15.0\u03c3)."
+          ]
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "transfer_volume_bytes": 85000000,
+          "file_sensitivity": "confidential",
+          "destination_trust": "unknown",
+          "device_trust": "compromised_suspected",
+          "authorized_sharing": false
+        },
+        "exposure": {
+          "available": true,
+          "total_transferred_bytes": 85000000.0,
+          "potential_unauthorized_exposure_bytes": 85000000.0,
+          "estimated_exposure_bytes": 85000000.0,
+          "sensitivity_weighted_exposure_bytes": 63750000.0,
+          "status": "estimated_from_simulated_metadata",
+          "note": "Sensitivity-weighted exposure is a heuristic quantity based on transfer volume and sensitivity tier \u2014 NOT actual confirmed stolen bytes.",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 15.06,
+          "risk_score": 78.0,
+          "risk_band": "Critical",
+          "escalation_applied": true,
+          "escalation_reasons": [
+            "Suspected compromised device ('compromised_suspected') combined with unexpected 'confidential' sharing and elevated behavioral signal."
+          ],
+          "triggered_rule_ids": [
+            "R3_COMPROMISED_DEVICE_UNAUTH_SENSITIVE"
+          ],
+          "components": {
+            "supervised_behavioral_signal": 0.06,
+            "isolation_forest_anomaly_signal": 33.27,
+            "slow_leak_persistence_signal": 0.0,
+            "contextual_risk_signal": 66.94
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "slow_leak_current",
+              "message": "[Slow-Leak] Current external_email=2.80 vs prior mean=0.30 (4.2\u03c3)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "after_hours_activity",
+              "message": "After-hours events (88, 55.0% of day) are 11.0\u03c3 above prior mean (3.57)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "personal_baseline_deviation",
+              "message": "n_logon (6.0) is 6.0\u03c3 above personal prior mean (1.00)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] total transferre",
+              "message": "[SIMULATED] Total transferred volume: 85,000,000 bytes of 'confidential' data; heuristic sensitivity-weighted exposure: 63,750,000 bytes (not confirmed stolen)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'unknown'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'compromised_suspected'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] unexpected/unaut",
+              "message": "[SIMULATED] Unexpected/unauthorized sharing indicator present."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "Critical",
+          "recommended_actions": [
+            "Notify security analyst immediately (priority queue).",
+            "Review destination, device, and account activity immediately.",
+            "Request additional out-of-band user/manager verification.",
+            "Recommend temporary restriction or simulated quarantine for analyst approval."
+          ],
+          "requires_analyst_approval": true,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      },
+      {
+        "scenario_name": "5_suspicious_external_network_activity",
+        "description": "Mild behavioral change paired with simulated external network alert placeholder (pending CICIDS2017 ML).",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": true,
+        "sequence_length_days": 21,
+        "final_day_inference": {
+          "supervised_threat_score": 5e-05,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.16639,
+          "isolation_forest_norm_score": 0.0528
+        },
+        "slow_leak": {
+          "slow_leak_score": 0.0,
+          "slow_leak_alert": false,
+          "persistence_score": 0.0,
+          "cumulative_deviation_score": 0.0,
+          "trend_score": 0.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 20,
+              "missing_days": 10,
+              "elevated_days": 0
+            }
+          },
+          "signals_triggered": [
+            "Current cloud_web=5.00 vs prior mean=0.00 (6.2\u03c3).",
+            "Current after_hours=14.00 vs prior mean=4.50 (15.0\u03c3)."
+          ]
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "destination_trust": "untrusted",
+          "device_trust": "unmanaged",
+          "external_network_alert": true,
+          "authorized_sharing": false
+        },
+        "exposure": {
+          "available": false,
+          "total_transferred_bytes": null,
+          "potential_unauthorized_exposure_bytes": null,
+          "estimated_exposure_bytes": null,
+          "sensitivity_weighted_exposure_bytes": null,
+          "status": "unavailable_missing_transfer_metadata",
+          "note": "Required transfer volume and/or file sensitivity metadata are missing.",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 13.92,
+          "risk_score": 52.0,
+          "risk_band": "High",
+          "escalation_applied": true,
+          "escalation_reasons": [
+            "[SIMULATED] External network alert triggers security review (not confirmed exfiltration) \u2014 elevated due to untrusted destination on unmanaged/compromised device."
+          ],
+          "triggered_rule_ids": [
+            "R5_EXTERNAL_NETWORK_ALERT"
+          ],
+          "components": {
+            "supervised_behavioral_signal": 0.01,
+            "isolation_forest_anomaly_signal": 5.28,
+            "slow_leak_persistence_signal": 0.0,
+            "contextual_risk_signal": 87.5
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "slow_leak_current",
+              "message": "[Slow-Leak] Current cloud_web=5.00 vs prior mean=0.00 (6.2\u03c3)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "cloud_and_web",
+              "message": "Cloud-category HTTP visits (5) are 3.0\u03c3 above prior mean (0.00); no domain trust score available."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "after_hours_activity",
+              "message": "After-hours events (14, 5.6% of day) are 2.2\u03c3 above prior mean (3.57)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'untrusted'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'unmanaged'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] external network",
+              "message": "[SIMULATED] External network alert signal present (supporting context only; pending CICIDS2017 network ML module; NOT confirmed exfiltration)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] unexpected/unaut",
+              "message": "[SIMULATED] Unexpected/unauthorized sharing indicator present."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "High",
+          "recommended_actions": [
+            "Notify security analyst for triage.",
+            "Review destination and account activity across recent 7\u201330 days.",
+            "Request additional verification (MFA / business justification).",
+            "Recommend temporary restriction for analyst approval (simulated only)."
+          ],
+          "requires_analyst_approval": true,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      },
+      {
+        "scenario_name": "6_accidental_sensitive_file_sharing",
+        "description": "Single daytime external email attachment misdirected during normal working hours (no USB/cloud spike).",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": false,
+        "sequence_length_days": 21,
+        "final_day_inference": {
+          "supervised_threat_score": 5e-05,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.1803,
+          "isolation_forest_norm_score": 0.0
+        },
+        "slow_leak": {
+          "slow_leak_score": 0.0,
+          "slow_leak_alert": false,
+          "persistence_score": 0.0,
+          "cumulative_deviation_score": 0.0,
+          "trend_score": 0.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 20,
+              "missing_days": 10,
+              "elevated_days": 0
+            }
+          },
+          "signals_triggered": [
+            "Current external_email=2.00 vs prior mean=0.30 (2.8\u03c3)."
+          ]
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "transfer_volume_bytes": 18000000,
+          "file_sensitivity": "confidential",
+          "destination_trust": "neutral",
+          "device_trust": "managed_compliant",
+          "authorized_sharing": false
+        },
+        "exposure": {
+          "available": true,
+          "total_transferred_bytes": 18000000.0,
+          "potential_unauthorized_exposure_bytes": 18000000.0,
+          "estimated_exposure_bytes": 18000000.0,
+          "sensitivity_weighted_exposure_bytes": 13500000.0,
+          "status": "estimated_from_simulated_metadata",
+          "note": "Sensitivity-weighted exposure is a heuristic quantity based on transfer volume and sensitivity tier \u2014 NOT actual confirmed stolen bytes.",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 5.17,
+          "risk_score": 30.0,
+          "risk_band": "Medium",
+          "escalation_applied": true,
+          "escalation_reasons": [
+            "Unexpected 'confidential' sharing triggers verification even when behavioral ML scores are low."
+          ],
+          "triggered_rule_ids": [
+            "R6_UNEXPECTED_SENSITIVE_SHARING"
+          ],
+          "components": {
+            "supervised_behavioral_signal": 0.01,
+            "isolation_forest_anomaly_signal": 0.0,
+            "slow_leak_persistence_signal": 0.0,
+            "contextual_risk_signal": 34.42
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "slow_leak_current",
+              "message": "[Slow-Leak] Current external_email=2.00 vs prior mean=0.30 (2.8\u03c3)."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "external_email",
+              "message": "Mean email attachments (2.00) is 2.8\u03c3 above prior mean (0.41)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] total transferre",
+              "message": "[SIMULATED] Total transferred volume: 18,000,000 bytes of 'confidential' data; heuristic sensitivity-weighted exposure: 13,500,000 bytes (not confirmed stolen)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'neutral'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'managed_compliant'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] unexpected/unaut",
+              "message": "[SIMULATED] Unexpected/unauthorized sharing indicator present."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "Medium",
+          "recommended_actions": [
+            "Continue monitoring with heightened 14-day watch.",
+            "Request additional verification from user/manager regarding sharing justification."
+          ],
+          "requires_analyst_approval": false,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      },
+      {
+        "scenario_name": "7_authorized_high_volume_transfer_fp_control",
+        "description": "Consistently high-volume legitimate business user performing an approved transfer to a trusted internal destination.",
+        "is_synthetic_demonstration": true,
+        "is_simulated_network_placeholder": false,
+        "sequence_length_days": 21,
+        "final_day_inference": {
+          "supervised_threat_score": 7e-05,
+          "supervised_alert": false,
+          "frozen_threshold": 0.878471754654931,
+          "isolation_forest_score": -0.16331,
+          "isolation_forest_norm_score": 0.0647
+        },
+        "slow_leak": {
+          "slow_leak_score": 0.0,
+          "slow_leak_alert": false,
+          "persistence_score": 0.0,
+          "cumulative_deviation_score": 0.0,
+          "trend_score": 0.0,
+          "window_stats": {
+            "7d": {
+              "window_days": 7,
+              "observed_days": 7,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "14d": {
+              "window_days": 14,
+              "observed_days": 14,
+              "missing_days": 0,
+              "elevated_days": 0
+            },
+            "30d": {
+              "window_days": 30,
+              "observed_days": 20,
+              "missing_days": 10,
+              "elevated_days": 0
+            }
+          },
+          "signals_triggered": []
+        },
+        "simulated_context_input": {
+          "is_simulated": true,
+          "transfer_volume_bytes": 480000000,
+          "file_sensitivity": "internal",
+          "destination_trust": "trusted",
+          "device_trust": "managed_compliant",
+          "authorized_sharing": true
+        },
+        "exposure": {
+          "available": true,
+          "total_transferred_bytes": 480000000.0,
+          "potential_unauthorized_exposure_bytes": 0.0,
+          "estimated_exposure_bytes": 0.0,
+          "sensitivity_weighted_exposure_bytes": 0.0,
+          "status": "authorized_transfer_no_unauthorized_exposure",
+          "note": "Transfer is marked authorized; NOT counted as unauthorized/leaked data. Heuristic metadata only (SIMULATED).",
+          "is_simulated": true
+        },
+        "risk": {
+          "base_risk_score": 2.47,
+          "risk_score": 2.47,
+          "risk_band": "Low",
+          "escalation_applied": false,
+          "escalation_reasons": [],
+          "triggered_rule_ids": [],
+          "components": {
+            "supervised_behavioral_signal": 0.01,
+            "isolation_forest_anomaly_signal": 6.47,
+            "slow_leak_persistence_signal": 0.0,
+            "contextual_risk_signal": 10.0
+          },
+          "weights_used": {
+            "supervised_threat": 0.45,
+            "slow_leak_persistence": 0.25,
+            "isolation_forest_anomaly": 0.15,
+            "contextual_risk": 0.15
+          },
+          "safeguard_floor_applied": false,
+          "explanations": [
+            {
+              "source_type": "heuristic_explanation",
+              "category": "baseline_within_range",
+              "message": "No dominant univariate threshold breach observed; secondary anomaly signal did not trigger an alert."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] total transferre",
+              "message": "[SIMULATED] Total transferred volume: 480,000,000 bytes of 'internal' data (marked authorized; potential unauthorized exposure = 0 bytes)."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] destination trus",
+              "message": "[SIMULATED] Destination trust level: 'trusted'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] device trust sta",
+              "message": "[SIMULATED] Device trust status: 'managed_compliant'."
+            },
+            {
+              "source_type": "simulated_context",
+              "category": "context_[simulated] activity flagged",
+              "message": "[SIMULATED] Activity flagged as authorized sharing/business transfer."
+            },
+            {
+              "source_type": "heuristic_explanation",
+              "category": "authorized_control",
+              "message": "Authorized business transfer to trusted destination on managed device (no positive ML alert, no network alert) \u2014 not escalated due to transfer volume alone."
+            }
+          ]
+        },
+        "response": {
+          "risk_band": "Low",
+          "recommended_actions": [
+            "Continue monitoring (no escalation required)."
+          ],
+          "requires_analyst_approval": false,
+          "simulation_only": true,
+          "automated_blocking_executed": false,
+          "safety_note": "Simulated response recommendations only. No real-world network blocking, file deletion, or account quarantine is executed."
+        }
+      }
+    ]
+  },
+  "before_after_summary": [
+    {
+      "scenario_name": "1_normal_employee_behavior",
+      "before_phase4_risk": 1.01,
+      "before_phase4_band": "Low",
+      "base_risk_score": 1.51,
+      "after_phase4b_risk": 1.51,
+      "after_phase4b_band": "Low",
+      "triggered_rule_ids": [],
+      "escalation_reasons": [],
+      "total_transferred_bytes": 1200000.0,
+      "potential_unauthorized_exposure_bytes": 0.0,
+      "exposure_status": "authorized_transfer_no_unauthorized_exposure",
+      "recommended_actions": [
+        "Continue monitoring (no escalation required)."
+      ],
+      "requires_analyst_approval": false,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "2_sudden_confidential_file_transfer",
+      "before_phase4_risk": 22.02,
+      "before_phase4_band": "Low",
+      "base_risk_score": 22.02,
+      "after_phase4b_risk": 75.0,
+      "after_phase4b_band": "Critical",
+      "triggered_rule_ids": [
+        "R2_UNAUTH_SENSITIVE_UNTRUSTED_DEST"
+      ],
+      "escalation_reasons": [
+        "Unexpected 'confidential' transfer to 'untrusted' destination corroborated by elevated behavioral ML signal."
+      ],
+      "total_transferred_bytes": 420000000.0,
+      "potential_unauthorized_exposure_bytes": 420000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Notify security analyst immediately (priority queue).",
+        "Review destination, device, and account activity immediately.",
+        "Request additional out-of-band user/manager verification.",
+        "Recommend temporary restriction or simulated quarantine for analyst approval."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "3_gradual_low_volume_exfiltration",
+      "before_phase4_risk": 37.73,
+      "before_phase4_band": "Medium",
+      "base_risk_score": 37.73,
+      "after_phase4b_risk": 62.0,
+      "after_phase4b_band": "High",
+      "triggered_rule_ids": [
+        "R4_PERSISTENT_SLOW_LEAK_CORROBORATED",
+        "R6_UNEXPECTED_SENSITIVE_SHARING"
+      ],
+      "escalation_reasons": [
+        "Actionable persistent slow-leak evidence (score 97.3, multi-channel corroboration) with untrusted/unauthorized context.",
+        "Unexpected 'restricted' sharing triggers verification even when behavioral ML scores are low."
+      ],
+      "total_transferred_bytes": 180000000.0,
+      "potential_unauthorized_exposure_bytes": 180000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Notify security analyst for triage.",
+        "Review destination and account activity across recent 7\u201330 days.",
+        "Request additional verification (MFA / business justification).",
+        "Recommend temporary restriction for analyst approval (simulated only)."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "4_potentially_compromised_account",
+      "before_phase4_risk": 15.06,
+      "before_phase4_band": "Low",
+      "base_risk_score": 15.06,
+      "after_phase4b_risk": 78.0,
+      "after_phase4b_band": "Critical",
+      "triggered_rule_ids": [
+        "R3_COMPROMISED_DEVICE_UNAUTH_SENSITIVE"
+      ],
+      "escalation_reasons": [
+        "Suspected compromised device ('compromised_suspected') combined with unexpected 'confidential' sharing and elevated behavioral signal."
+      ],
+      "total_transferred_bytes": 85000000.0,
+      "potential_unauthorized_exposure_bytes": 85000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Notify security analyst immediately (priority queue).",
+        "Review destination, device, and account activity immediately.",
+        "Request additional out-of-band user/manager verification.",
+        "Recommend temporary restriction or simulated quarantine for analyst approval."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "5_suspicious_external_network_activity",
+      "before_phase4_risk": 13.92,
+      "before_phase4_band": "Low",
+      "base_risk_score": 13.92,
+      "after_phase4b_risk": 52.0,
+      "after_phase4b_band": "High",
+      "triggered_rule_ids": [
+        "R5_EXTERNAL_NETWORK_ALERT"
+      ],
+      "escalation_reasons": [
+        "[SIMULATED] External network alert triggers security review (not confirmed exfiltration) \u2014 elevated due to untrusted destination on unmanaged/compromised device."
+      ],
+      "total_transferred_bytes": null,
+      "potential_unauthorized_exposure_bytes": null,
+      "exposure_status": "unavailable_missing_transfer_metadata",
+      "recommended_actions": [
+        "Notify security analyst for triage.",
+        "Review destination and account activity across recent 7\u201330 days.",
+        "Request additional verification (MFA / business justification).",
+        "Recommend temporary restriction for analyst approval (simulated only)."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "6_accidental_sensitive_file_sharing",
+      "before_phase4_risk": 5.17,
+      "before_phase4_band": "Low",
+      "base_risk_score": 5.17,
+      "after_phase4b_risk": 30.0,
+      "after_phase4b_band": "Medium",
+      "triggered_rule_ids": [
+        "R6_UNEXPECTED_SENSITIVE_SHARING"
+      ],
+      "escalation_reasons": [
+        "Unexpected 'confidential' sharing triggers verification even when behavioral ML scores are low."
+      ],
+      "total_transferred_bytes": 18000000.0,
+      "potential_unauthorized_exposure_bytes": 18000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Continue monitoring with heightened 14-day watch.",
+        "Request additional verification from user/manager regarding sharing justification."
+      ],
+      "requires_analyst_approval": false,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "7_authorized_high_volume_transfer_fp_control",
+      "before_phase4_risk": 3.66,
+      "before_phase4_band": "Low",
+      "base_risk_score": 2.47,
+      "after_phase4b_risk": 2.47,
+      "after_phase4b_band": "Low",
+      "triggered_rule_ids": [],
+      "escalation_reasons": [],
+      "total_transferred_bytes": 480000000.0,
+      "potential_unauthorized_exposure_bytes": 0.0,
+      "exposure_status": "authorized_transfer_no_unauthorized_exposure",
+      "recommended_actions": [
+        "Continue monitoring (no escalation required)."
+      ],
+      "requires_analyst_approval": false,
+      "simulation_only": true
+    }
+  ]
+}

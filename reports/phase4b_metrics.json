@@ -1,0 +1,278 @@
+{
+  "generated_at_utc": "2026-12-29T15:04:02.803958+00:00",
+  "runtime_seconds": 62.58,
+  "frozen_supervised_threshold": 0.878471754654931,
+  "validation_note": "All refined policy comparisons evaluated on chronological validation.parquet without test tuning.",
+  "test_note": "Reused benchmark (already inspected in Phase 3/3B/4) \u2014 reported for transparency only, NOT tuned on.",
+  "slow_leak_policies_validation": [
+    {
+      "policy": "watchlist_thr45_orig",
+      "tp": 134,
+      "fp": 5840,
+      "fn": 121,
+      "precision": 0.02243,
+      "recall": 0.52549,
+      "f1": 0.04302,
+      "fpr": 0.09644,
+      "alerts_flagged": 5974,
+      "alerts_per_1000_user_days": 98.24,
+      "incremental_pos_rows_beyond_supervised": 11
+    },
+    {
+      "policy": "refined_cfg_70_corr2_p55",
+      "tp": 52,
+      "fp": 606,
+      "fn": 203,
+      "precision": 0.07903,
+      "recall": 0.20392,
+      "f1": 0.11391,
+      "fpr": 0.01001,
+      "alerts_flagged": 658,
+      "alerts_per_1000_user_days": 10.82,
+      "incremental_pos_rows_beyond_supervised": 1
+    },
+    {
+      "policy": "strict_75_corr2_p60",
+      "tp": 39,
+      "fp": 289,
+      "fn": 216,
+      "precision": 0.1189,
+      "recall": 0.15294,
+      "f1": 0.13379,
+      "fpr": 0.00477,
+      "alerts_flagged": 328,
+      "alerts_per_1000_user_days": 5.39,
+      "incremental_pos_rows_beyond_supervised": 1
+    },
+    {
+      "policy": "very_strict_80_corr3_p70",
+      "tp": 21,
+      "fp": 73,
+      "fn": 234,
+      "precision": 0.2234,
+      "recall": 0.08235,
+      "f1": 0.12034,
+      "fpr": 0.00121,
+      "alerts_flagged": 94,
+      "alerts_per_1000_user_days": 1.55,
+      "incremental_pos_rows_beyond_supervised": 0
+    }
+  ],
+  "slow_leak_policies_reused_test": [
+    {
+      "policy": "watchlist_thr45_orig",
+      "tp": 89,
+      "fp": 7505,
+      "fn": 65,
+      "precision": 0.01172,
+      "recall": 0.57792,
+      "f1": 0.02297,
+      "fpr": 0.1224,
+      "alerts_flagged": 7594,
+      "alerts_per_1000_user_days": 123.54,
+      "incremental_pos_rows_beyond_supervised": 9
+    },
+    {
+      "policy": "refined_cfg_70_corr2_p55",
+      "tp": 33,
+      "fp": 563,
+      "fn": 121,
+      "precision": 0.05537,
+      "recall": 0.21429,
+      "f1": 0.088,
+      "fpr": 0.00918,
+      "alerts_flagged": 596,
+      "alerts_per_1000_user_days": 9.7,
+      "incremental_pos_rows_beyond_supervised": 4
+    },
+    {
+      "policy": "strict_75_corr2_p60",
+      "tp": 22,
+      "fp": 256,
+      "fn": 132,
+      "precision": 0.07914,
+      "recall": 0.14286,
+      "f1": 0.10185,
+      "fpr": 0.00418,
+      "alerts_flagged": 278,
+      "alerts_per_1000_user_days": 4.52,
+      "incremental_pos_rows_beyond_supervised": 4
+    },
+    {
+      "policy": "very_strict_80_corr3_p70",
+      "tp": 10,
+      "fp": 72,
+      "fn": 144,
+      "precision": 0.12195,
+      "recall": 0.06494,
+      "f1": 0.08475,
+      "fpr": 0.00117,
+      "alerts_flagged": 82,
+      "alerts_per_1000_user_days": 1.33,
+      "incremental_pos_rows_beyond_supervised": 2
+    }
+  ],
+  "demo_before_after": [
+    {
+      "scenario_name": "1_normal_employee_behavior",
+      "before_phase4_risk": 1.01,
+      "before_phase4_band": "Low",
+      "base_risk_score": 1.51,
+      "after_phase4b_risk": 1.51,
+      "after_phase4b_band": "Low",
+      "triggered_rule_ids": [],
+      "escalation_reasons": [],
+      "total_transferred_bytes": 1200000.0,
+      "potential_unauthorized_exposure_bytes": 0.0,
+      "exposure_status": "authorized_transfer_no_unauthorized_exposure",
+      "recommended_actions": [
+        "Continue monitoring (no escalation required)."
+      ],
+      "requires_analyst_approval": false,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "2_sudden_confidential_file_transfer",
+      "before_phase4_risk": 22.02,
+      "before_phase4_band": "Low",
+      "base_risk_score": 22.02,
+      "after_phase4b_risk": 75.0,
+      "after_phase4b_band": "Critical",
+      "triggered_rule_ids": [
+        "R2_UNAUTH_SENSITIVE_UNTRUSTED_DEST"
+      ],
+      "escalation_reasons": [
+        "Unexpected 'confidential' transfer to 'untrusted' destination corroborated by elevated behavioral ML signal."
+      ],
+      "total_transferred_bytes": 420000000.0,
+      "potential_unauthorized_exposure_bytes": 420000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Notify security analyst immediately (priority queue).",
+        "Review destination, device, and account activity immediately.",
+        "Request additional out-of-band user/manager verification.",
+        "Recommend temporary restriction or simulated quarantine for analyst approval."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "3_gradual_low_volume_exfiltration",
+      "before_phase4_risk": 37.73,
+      "before_phase4_band": "Medium",
+      "base_risk_score": 37.73,
+      "after_phase4b_risk": 62.0,
+      "after_phase4b_band": "High",
+      "triggered_rule_ids": [
+        "R4_PERSISTENT_SLOW_LEAK_CORROBORATED",
+        "R6_UNEXPECTED_SENSITIVE_SHARING"
+      ],
+      "escalation_reasons": [
+        "Actionable persistent slow-leak evidence (score 97.3, multi-channel corroboration) with untrusted/unauthorized context.",
+        "Unexpected 'restricted' sharing triggers verification even when behavioral ML scores are low."
+      ],
+      "total_transferred_bytes": 180000000.0,
+      "potential_unauthorized_exposure_bytes": 180000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Notify security analyst for triage.",
+        "Review destination and account activity across recent 7\u201330 days.",
+        "Request additional verification (MFA / business justification).",
+        "Recommend temporary restriction for analyst approval (simulated only)."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "4_potentially_compromised_account",
+      "before_phase4_risk": 15.06,
+      "before_phase4_band": "Low",
+      "base_risk_score": 15.06,
+      "after_phase4b_risk": 78.0,
+      "after_phase4b_band": "Critical",
+      "triggered_rule_ids": [
+        "R3_COMPROMISED_DEVICE_UNAUTH_SENSITIVE"
+      ],
+      "escalation_reasons": [
+        "Suspected compromised device ('compromised_suspected') combined with unexpected 'confidential' sharing and elevated behavioral signal."
+      ],
+      "total_transferred_bytes": 85000000.0,
+      "potential_unauthorized_exposure_bytes": 85000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Notify security analyst immediately (priority queue).",
+        "Review destination, device, and account activity immediately.",
+        "Request additional out-of-band user/manager verification.",
+        "Recommend temporary restriction or simulated quarantine for analyst approval."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "5_suspicious_external_network_activity",
+      "before_phase4_risk": 13.92,
+      "before_phase4_band": "Low",
+      "base_risk_score": 13.92,
+      "after_phase4b_risk": 52.0,
+      "after_phase4b_band": "High",
+      "triggered_rule_ids": [
+        "R5_EXTERNAL_NETWORK_ALERT"
+      ],
+      "escalation_reasons": [
+        "[SIMULATED] External network alert triggers security review (not confirmed exfiltration) \u2014 elevated due to untrusted destination on unmanaged/compromised device."
+      ],
+      "total_transferred_bytes": null,
+      "potential_unauthorized_exposure_bytes": null,
+      "exposure_status": "unavailable_missing_transfer_metadata",
+      "recommended_actions": [
+        "Notify security analyst for triage.",
+        "Review destination and account activity across recent 7\u201330 days.",
+        "Request additional verification (MFA / business justification).",
+        "Recommend temporary restriction for analyst approval (simulated only)."
+      ],
+      "requires_analyst_approval": true,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "6_accidental_sensitive_file_sharing",
+      "before_phase4_risk": 5.17,
+      "before_phase4_band": "Low",
+      "base_risk_score": 5.17,
+      "after_phase4b_risk": 30.0,
+      "after_phase4b_band": "Medium",
+      "triggered_rule_ids": [
+        "R6_UNEXPECTED_SENSITIVE_SHARING"
+      ],
+      "escalation_reasons": [
+        "Unexpected 'confidential' sharing triggers verification even when behavioral ML scores are low."
+      ],
+      "total_transferred_bytes": 18000000.0,
+      "potential_unauthorized_exposure_bytes": 18000000.0,
+      "exposure_status": "estimated_from_simulated_metadata",
+      "recommended_actions": [
+        "Continue monitoring with heightened 14-day watch.",
+        "Request additional verification from user/manager regarding sharing justification."
+      ],
+      "requires_analyst_approval": false,
+      "simulation_only": true
+    },
+    {
+      "scenario_name": "7_authorized_high_volume_transfer_fp_control",
+      "before_phase4_risk": 3.66,
+      "before_phase4_band": "Low",
+      "base_risk_score": 2.47,
+      "after_phase4b_risk": 2.47,
+      "after_phase4b_band": "Low",
+      "triggered_rule_ids": [],
+      "escalation_reasons": [],
+      "total_transferred_bytes": 480000000.0,
+      "potential_unauthorized_exposure_bytes": 0.0,
+      "exposure_status": "authorized_transfer_no_unauthorized_exposure",
+      "recommended_actions": [
+        "Continue monitoring (no escalation required)."
+      ],
+      "requires_analyst_approval": false,
+      "simulation_only": true
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "config_version": "1.1-phase4b",
+  "status": "provisional_prototype_configuration_not_calibrated_probabilities",
+  "description": "Refined heuristic risk scoring weights, gap-free decimal risk bands, generic evidence-based escalation rules, slow-leak prioritization parameters, and simulated exposure weights for SILENTLEAK Phase 4B.",
+  "frozen_supervised_threshold": 0.878471754654931,
+  "risk_bands": [
+    {"name": "Low", "min_score": 0.0, "max_score": 25.0, "upper_inclusive": false},
+    {"name": "Medium", "min_score": 25.0, "max_score": 50.0, "upper_inclusive": false},
+    {"name": "High", "min_score": 50.0, "max_score": 75.0, "upper_inclusive": false},
+    {"name": "Critical", "min_score": 75.0, "max_score": 100.0, "upper_inclusive": true}
+  ],
+  "weights_with_context": {
+    "supervised_threat": 0.45,
+    "slow_leak_persistence": 0.25,
+    "isolation_forest_anomaly": 0.15,
+    "contextual_risk": 0.15
+  },
+  "weights_without_context": {
+    "supervised_threat": 0.55,
+    "slow_leak_persistence": 0.30,
+    "isolation_forest_anomaly": 0.15
+  },
+  "safeguards": {
+    "supervised_alert_min_risk_floor": 50.0,
+    "suppress_alert_when_context_missing": false
+  },
+  "escalation_rules": {
+    "R1_SUPERVISED_ALERT": {
+      "enabled": true,
+      "min_floor": 50.0,
+      "description": "Positive supervised behavioral alert retains at least High priority regardless of missing context."
+    },
+    "R2_UNAUTH_SENSITIVE_UNTRUSTED_DEST": {
+      "enabled": true,
+      "sensitivities": ["confidential", "restricted"],
+      "destination_trust": ["untrusted"],
+      "min_floor": 60.0,
+      "critical_floor_if_behavioral_elevated": 75.0,
+      "behavioral_if_norm_trigger": 0.50,
+      "behavioral_sup_trigger": 0.05,
+      "description": "Unexpected confidential or restricted transfer to an untrusted destination escalates to High (or Critical if corroborated by behavioral ML signals)."
+    },
+    "R3_COMPROMISED_DEVICE_UNAUTH_SENSITIVE": {
+      "enabled": true,
+      "device_trust": ["compromised_suspected"],
+      "sensitivities": ["confidential", "restricted"],
+      "min_floor": 68.0,
+      "critical_floor_if_behavioral_elevated": 78.0,
+      "behavioral_if_norm_trigger": 0.25,
+      "behavioral_sup_trigger": 0.05,
+      "description": "Suspected compromised device combined with unexpected sensitive sharing escalates to High/Critical."
+    },
+    "R4_PERSISTENT_SLOW_LEAK_CORROBORATED": {
+      "enabled": true,
+      "min_floor_behavioral_only": 50.0,
+      "min_floor_with_unauth_context": 62.0,
+      "description": "Actionable persistent multi-channel slow-leak evidence triggers High priority analyst review."
+    },
+    "R5_EXTERNAL_NETWORK_ALERT": {
+      "enabled": true,
+      "min_floor": 38.0,
+      "elevated_floor_untrusted_unmanaged": 52.0,
+      "description": "Simulated external network alert triggers security review without claiming confirmed exfiltration."
+    },
+    "R6_UNEXPECTED_SENSITIVE_SHARING": {
+      "enabled": true,
+      "sensitivities": ["confidential", "restricted"],
+      "min_floor": 30.0,
+      "description": "Unexpected sensitive sharing triggers verification even when behavioral ML scores are low."
+    },
+    "AUTHORIZED_CONTROL_MAX_RISK": 24.0
+  },
+  "slow_leak": {
+    "windows_days": [7, 14, 30],
+    "min_history_obs": 5,
+    "deviation_z_threshold": 1.5,
+    "sub_threshold_sup_score_trigger": 0.15,
+    "slow_leak_alert_threshold": 45.0,
+    "component_weights": {
+      "persistence": 0.40,
+      "cumulative_deviation": 0.35,
+      "trend": 0.25
+    },
+    "prioritization": {
+      "watchlist_threshold": 45.0,
+      "actionable_threshold": 70.0,
+      "min_obs_days_30d": 10,
+      "min_elevated_days_7d": 2,
+      "min_corroborating_channels": 2,
+      "min_persistence_score": 55.0
+    }
+  },
+  "simulated_exposure": {
+    "sensitivity_multipliers": {
+      "public": 0.1,
+      "internal": 0.35,
+      "confidential": 0.75,
+      "restricted": 1.0
+    },
+    "bytes_saturation_reference": 500000000,
+    "destination_trust_risk_weights": {
+      "trusted": 0.1,
+      "internal": 0.1,
+      "neutral": 0.45,
+      "unknown": 0.75,
+      "untrusted": 1.0
+    },
+    "device_trust_risk_weights": {
+      "managed_compliant": 0.1,
+      "managed_unverified": 0.5,
+      "unmanaged": 0.85,
+      "compromised_suspected": 1.0
+    }
+  }
+}

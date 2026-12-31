@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "source_dataset": "data/cert/dayr4.2.csv",
+    "generated_at_utc": "2026-12-29T11:17:32.195338+00:00",
+    "runtime_seconds": 11.92
+  },
+  "raw_validation": {
+    "rows": 330452,
+    "columns": 508,
+    "missing_cells": 0,
+    "infinite_cells": 0,
+    "duplicate_user_starttime_keys": 0,
+    "negative_usb_duration_cells": {
+      "usb_mean_usb_dur": 72,
+      "workhourusb_mean_usb_dur": 73,
+      "afterhourusb_mean_usb_dur": 11
+    },
+    "rows_with_any_negative_usb_dur": 84,
+    "negative_usb_dur_by_insider_label": {
+      "0": 84
+    }
+  },
+  "usb_cleaning_applied": {
+    "rows_with_any_negative_usb_dur": 84,
+    "negative_cells_usb_mean_usb_dur": 72,
+    "negative_cells_workhourusb_mean_usb_dur": 73,
+    "negative_cells_afterhourusb_mean_usb_dur": 11,
+    "replacement_policy": "Replace negative sentinel (-1.0) with train-only median of strictly positive values; add usb_dur_invalid_flag=1.0.",
+    "train_only_positive_medians": {
+      "usb_mean_usb_dur": 1172.0,
+      "workhourusb_mean_usb_dur": 1201.0,
+      "afterhourusb_mean_usb_dur": 446.0
+    }
+  },
+  "feature_selection_and_exclusions": {
+    "raw_columns_total": 508,
+    "metadata_retained_separately": [
+      "user",
+      "starttime",
+      "endtime",
+      "day",
+      "week",
+      "insider"
+    ],
+    "excluded_static_context_count": 11,
+    "excluded_static_context_cols": [
+      "role",
+      "b_unit",
+      "f_unit",
+      "dept",
+      "team",
+      "ITAdmin",
+      "O",
+      "C",
+      "E",
+      "A",
+      "N"
+    ],
+    "excluded_opaque_encoding_count": 264,
+    "other_omitted_raw_redundant_or_subcategory_count": 168,
+    "constant_candidate_cols_dropped_train": [
+      "file_mean_file_depth",
+      "file_n_otherf"
+    ],
+    "duplicate_candidate_cols_dropped_train": {},
+    "kept_primary_base_count": 54,
+    "newly_engineered_primary_count": 134,
+    "config_A_primary_feature_count": 188,
+    "config_B_extended_only_count": 23,
+    "config_B_extended_feature_count": 211,
+    "total_processed_parquet_columns": 219
+  },
+  "chronological_split": {
+    "train_end_exclusive_utc": "2010-10-29 03:00:00",
+    "val_end_exclusive_utc": "2011-02-06 04:00:00",
+    "train_end_epoch": 1288321200,
+    "val_end_epoch": 1296964800,
+    "overlap_user_starttime_train_val": 0,
+    "overlap_user_starttime_train_test": 0,
+    "overlap_user_starttime_val_test": 0,
+    "splits": {
+      "train": {
+        "rows": 208167,
+        "unique_users": 1000,
+        "first_starttime_utc": "2010-01-02 04:00:00",
+        "last_starttime_utc": "2010-10-28 03:00:00",
+        "counts_by_raw_insider": {
+          "-1": 14,
+          "0": 207596,
+          "1": 57,
+          "2": 486,
+          "3": 14
+        },
+        "primary_eval": {
+          "positive_insider_gt_0": 557,
+          "negative_insider_eq_0": 207596,
+          "uncertain_insider_eq_neg1": 14
+        },
+        "sensitivity_eval_incl_neg1": {
+          "positive_insider_ne_0": 571,
+          "negative_insider_eq_0": 207596
+        },
+        "cold_start_rows_used_pop_fallback": 5000,
+        "rows_with_prior_obs_eq_0": 1000,
+        "rows_insufficient_hist_7d": 3000,
+        "rows_insufficient_hist_30d": 5000
+      },
+      "validation": {
+        "rows": 60812,
+        "unique_users": 922,
+        "first_starttime_utc": "2010-10-29 03:00:00",
+        "last_starttime_utc": "2011-02-05 04:00:00",
+        "counts_by_raw_insider": {
+          "-1": 4,
+          "0": 60553,
+          "1": 20,
+          "2": 231,
+          "3": 4
+        },
+        "primary_eval": {
+          "positive_insider_gt_0": 255,
+          "negative_insider_eq_0": 60553,
+          "uncertain_insider_eq_neg1": 4
+        },
+        "sensitivity_eval_incl_neg1": {
+          "positive_insider_ne_0": 259,
+          "negative_insider_eq_0": 60553
+        },
+        "cold_start_rows_used_pop_fallback": 0,
+        "rows_with_prior_obs_eq_0": 0,
+        "rows_insufficient_hist_7d": 0,
+        "rows_insufficient_hist_30d": 0
+      },
+      "test": {
+        "rows": 61473,
+        "unique_users": 877,
+        "first_starttime_utc": "2011-02-06 04:00:00",
+        "last_starttime_utc": "2011-05-17 03:00:00",
+        "counts_by_raw_insider": {
+          "-1": 2,
+          "0": 61317,
+          "1": 8,
+          "2": 144,
+          "3": 2
+        },
+        "primary_eval": {
+          "positive_insider_gt_0": 154,
+          "negative_insider_eq_0": 61317,
+          "uncertain_insider_eq_neg1": 2
+        },
+        "sensitivity_eval_incl_neg1": {
+          "positive_insider_ne_0": 156,
+          "negative_insider_eq_0": 61317
+        },
+        "cold_start_rows_used_pop_fallback": 0,
+        "rows_with_prior_obs_eq_0": 0,
+        "rows_insufficient_hist_7d": 0,
+        "rows_insufficient_hist_30d": 0
+      }
+    }
+  },
+  "post_processing_checks": {
+    "finite_checks": {
+      "train_primary": {
+        "nan_count": 0,
+        "inf_count": 0
+      },
+      "val_primary": {
+        "nan_count": 0,
+        "inf_count": 0
+      },
+      "test_primary": {
+        "nan_count": 0,
+        "inf_count": 0
+      },
+      "train_extended": {
+        "nan_count": 0,
+        "inf_count": 0
+      },
+      "val_extended": {
+        "nan_count": 0,
+        "inf_count": 0
+      },
+      "test_extended": {
+        "nan_count": 0,
+        "inf_count": 0
+      }
+    },
+    "non_numeric_model_features": [],
+    "leakf_or_hackf_in_config_A": []
+  },
+  "outputs": {
+    "parquet_files_bytes": {
+      "train.parquet": 43714222,
+      "validation.parquet": 14316697,
+      "test.parquet": 14491170
+    },
+    "reports": [
+      "reports/feature_schema.json",
+      "reports/preprocessing_summary.json",
+      "reports/preprocessing_report.md"
+    ]
+  }
+}

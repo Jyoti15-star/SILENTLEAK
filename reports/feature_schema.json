@@ -1,0 +1,1588 @@
+{
+  "schema_version": "1.0",
+  "source_dataset": "data/cert/dayr4.2.csv",
+  "generated_at_utc": "2026-12-29T11:17:32.178762+00:00",
+  "metadata_columns": [
+    "user",
+    "starttime",
+    "endtime",
+    "day",
+    "week",
+    "insider"
+  ],
+  "target_columns": {
+    "raw_label": "insider",
+    "primary_binary_target": "target_binary_primary",
+    "primary_binary_definition": "1 if insider > 0, 0 if insider == 0, -1 (uncertain/exclude in primary eval) if insider == -1",
+    "sensitivity_binary_target": "target_binary_incl_neg1",
+    "sensitivity_binary_definition": "1 if insider != 0, 0 if insider == 0"
+  },
+  "excluded_static_context_columns": [
+    "role",
+    "b_unit",
+    "f_unit",
+    "dept",
+    "team",
+    "ITAdmin",
+    "O",
+    "C",
+    "E",
+    "A",
+    "N"
+  ],
+  "excluded_opaque_encoding_substrings": [
+    "n-pc",
+    "n-disk",
+    "Xemail1",
+    "exbccmail1"
+  ],
+  "feature_configurations": {
+    "A_primary_behavioral": {
+      "description": "Primary behavioral feature set EXCLUDING all leakf/hackf category features and derived features, static user attributes, metadata IDs, timestamps, and undocumented encodings.",
+      "count": 188,
+      "features": [
+        "n_allact",
+        "n_workhourallact",
+        "n_afterhourallact",
+        "n_logon",
+        "n_workhourlogon",
+        "n_afterhourlogon",
+        "n_usb",
+        "n_workhourusb",
+        "n_afterhourusb",
+        "usb_mean_usb_dur",
+        "workhourusb_mean_usb_dur",
+        "afterhourusb_mean_usb_dur",
+        "n_file",
+        "n_workhourfile",
+        "n_afterhourfile",
+        "file_mean_file_len",
+        "file_mean_file_nwords",
+        "file_n_compf",
+        "file_n_phof",
+        "file_n_docf",
+        "file_n_txtf",
+        "file_n_exef",
+        "afterhourfile_n_compf",
+        "afterhourfile_n_phof",
+        "afterhourfile_n_docf",
+        "afterhourfile_n_txtf",
+        "afterhourfile_n_exef",
+        "n_email",
+        "n_workhouremail",
+        "n_afterhouremail",
+        "email_mean_n_des",
+        "email_mean_n_atts",
+        "email_mean_n_exdes",
+        "email_mean_n_bccdes",
+        "email_mean_email_size",
+        "email_mean_email_text_slen",
+        "email_mean_email_text_nwords",
+        "afterhouremail_mean_n_exdes",
+        "afterhouremail_mean_n_atts",
+        "afterhouremail_mean_email_size",
+        "n_http",
+        "n_workhourhttp",
+        "n_afterhourhttp",
+        "http_mean_url_len",
+        "http_mean_url_depth",
+        "http_mean_http_c_len",
+        "http_mean_http_c_nwords",
+        "http_n_otherf",
+        "http_n_socnetf",
+        "http_n_cloudf",
+        "http_n_jobf",
+        "afterhourhttp_n_cloudf",
+        "afterhourhttp_n_jobf",
+        "isweekend",
+        "usb_dur_invalid_flag",
+        "afterhour_ratio_allact",
+        "has_activity_allact",
+        "afterhour_ratio_logon",
+        "has_activity_logon",
+        "afterhour_ratio_usb",
+        "has_activity_usb",
+        "afterhour_ratio_file",
+        "has_activity_file",
+        "afterhour_ratio_email",
+        "has_activity_email",
+        "afterhour_ratio_http",
+        "has_activity_http",
+        "email_ext_recipient_share",
+        "weekend_afterhour_allact",
+        "usb_file_coactivity",
+        "user_prior_obs_count",
+        "user_has_prior_obs",
+        "user_days_since_prev_obs",
+        "user_used_pop_fallback",
+        "user_hist_obs_count_7d",
+        "user_hist_obs_count_14d",
+        "user_hist_obs_count_30d",
+        "user_has_sufficient_hist_7d",
+        "user_has_sufficient_hist_30d",
+        "n_allact_hist_mean",
+        "n_allact_hist_std",
+        "n_allact_zscore_hist",
+        "n_afterhourallact_hist_mean",
+        "n_afterhourallact_hist_std",
+        "n_afterhourallact_zscore_hist",
+        "n_logon_hist_mean",
+        "n_logon_hist_std",
+        "n_logon_zscore_hist",
+        "n_usb_hist_mean",
+        "n_usb_hist_std",
+        "n_usb_zscore_hist",
+        "n_afterhourusb_hist_mean",
+        "n_afterhourusb_hist_std",
+        "n_afterhourusb_zscore_hist",
+        "usb_mean_usb_dur_hist_mean",
+        "usb_mean_usb_dur_hist_std",
+        "usb_mean_usb_dur_zscore_hist",
+        "n_file_hist_mean",
+        "n_file_hist_std",
+        "n_file_zscore_hist",
+        "n_afterhourfile_hist_mean",
+        "n_afterhourfile_hist_std",
+        "n_afterhourfile_zscore_hist",
+        "file_n_docf_hist_mean",
+        "file_n_docf_hist_std",
+        "file_n_docf_zscore_hist",
+        "n_email_hist_mean",
+        "n_email_hist_std",
+        "n_email_zscore_hist",
+        "email_mean_n_atts_hist_mean",
+        "email_mean_n_atts_hist_std",
+        "email_mean_n_atts_zscore_hist",
+        "http_n_cloudf_hist_mean",
+        "http_n_cloudf_hist_std",
+        "http_n_cloudf_zscore_hist",
+        "http_n_jobf_hist_mean",
+        "http_n_jobf_hist_std",
+        "http_n_jobf_zscore_hist",
+        "n_allact_roll_7d_sum",
+        "n_allact_roll_7d_mean",
+        "n_allact_roll_14d_sum",
+        "n_allact_roll_14d_mean",
+        "n_allact_roll_30d_sum",
+        "n_allact_roll_30d_mean",
+        "n_allact_roll_7v30_mean_diff",
+        "n_afterhourallact_roll_7d_sum",
+        "n_afterhourallact_roll_7d_mean",
+        "n_afterhourallact_roll_14d_sum",
+        "n_afterhourallact_roll_14d_mean",
+        "n_afterhourallact_roll_30d_sum",
+        "n_afterhourallact_roll_30d_mean",
+        "n_afterhourallact_roll_7v30_mean_diff",
+        "n_usb_roll_7d_sum",
+        "n_usb_roll_7d_mean",
+        "n_usb_roll_14d_sum",
+        "n_usb_roll_14d_mean",
+        "n_usb_roll_30d_sum",
+        "n_usb_roll_30d_mean",
+        "n_usb_roll_7v30_mean_diff",
+        "n_afterhourusb_roll_7d_sum",
+        "n_afterhourusb_roll_7d_mean",
+        "n_afterhourusb_roll_14d_sum",
+        "n_afterhourusb_roll_14d_mean",
+        "n_afterhourusb_roll_30d_sum",
+        "n_afterhourusb_roll_30d_mean",
+        "n_afterhourusb_roll_7v30_mean_diff",
+        "n_file_roll_7d_sum",
+        "n_file_roll_7d_mean",
+        "n_file_roll_14d_sum",
+        "n_file_roll_14d_mean",
+        "n_file_roll_30d_sum",
+        "n_file_roll_30d_mean",
+        "n_file_roll_7v30_mean_diff",
+        "n_afterhourfile_roll_7d_sum",
+        "n_afterhourfile_roll_7d_mean",
+        "n_afterhourfile_roll_14d_sum",
+        "n_afterhourfile_roll_14d_mean",
+        "n_afterhourfile_roll_30d_sum",
+        "n_afterhourfile_roll_30d_mean",
+        "n_afterhourfile_roll_7v30_mean_diff",
+        "file_n_docf_roll_7d_sum",
+        "file_n_docf_roll_7d_mean",
+        "file_n_docf_roll_14d_sum",
+        "file_n_docf_roll_14d_mean",
+        "file_n_docf_roll_30d_sum",
+        "file_n_docf_roll_30d_mean",
+        "file_n_docf_roll_7v30_mean_diff",
+        "email_mean_n_atts_roll_7d_sum",
+        "email_mean_n_atts_roll_7d_mean",
+        "email_mean_n_atts_roll_14d_sum",
+        "email_mean_n_atts_roll_14d_mean",
+        "email_mean_n_atts_roll_30d_sum",
+        "email_mean_n_atts_roll_30d_mean",
+        "email_mean_n_atts_roll_7v30_mean_diff",
+        "http_n_cloudf_roll_7d_sum",
+        "http_n_cloudf_roll_7d_mean",
+        "http_n_cloudf_roll_14d_sum",
+        "http_n_cloudf_roll_14d_mean",
+        "http_n_cloudf_roll_30d_sum",
+        "http_n_cloudf_roll_30d_mean",
+        "http_n_cloudf_roll_7v30_mean_diff",
+        "http_n_jobf_roll_7d_sum",
+        "http_n_jobf_roll_7d_mean",
+        "http_n_jobf_roll_14d_sum",
+        "http_n_jobf_roll_14d_mean",
+        "http_n_jobf_roll_30d_sum",
+        "http_n_jobf_roll_30d_mean",
+        "http_n_jobf_roll_7v30_mean_diff"
+      ]
+    },
+    "B_extended_ablation": {
+      "description": "Extended ablation feature set = Config A + leakf/hackf indicators and their strictly past-only baselines and calendar rollings.",
+      "count": 211,
+      "extended_only_count": 23,
+      "extended_only_features": [
+        "http_n_leakf",
+        "afterhourhttp_n_leakf",
+        "http_n_hackf",
+        "http_n_leakf_hist_mean",
+        "http_n_leakf_hist_std",
+        "http_n_leakf_zscore_hist",
+        "http_n_hackf_hist_mean",
+        "http_n_hackf_hist_std",
+        "http_n_hackf_zscore_hist",
+        "http_n_leakf_roll_7d_sum",
+        "http_n_leakf_roll_7d_mean",
+        "http_n_leakf_roll_14d_sum",
+        "http_n_leakf_roll_14d_mean",
+        "http_n_leakf_roll_30d_sum",
+        "http_n_leakf_roll_30d_mean",
+        "http_n_leakf_roll_7v30_mean_diff",
+        "http_n_hackf_roll_7d_sum",
+        "http_n_hackf_roll_7d_mean",
+        "http_n_hackf_roll_14d_sum",
+        "http_n_hackf_roll_14d_mean",
+        "http_n_hackf_roll_30d_sum",
+        "http_n_hackf_roll_30d_mean",
+        "http_n_hackf_roll_7v30_mean_diff"
+      ],
+      "features": [
+        "n_allact",
+        "n_workhourallact",
+        "n_afterhourallact",
+        "n_logon",
+        "n_workhourlogon",
+        "n_afterhourlogon",
+        "n_usb",
+        "n_workhourusb",
+        "n_afterhourusb",
+        "usb_mean_usb_dur",
+        "workhourusb_mean_usb_dur",
+        "afterhourusb_mean_usb_dur",
+        "n_file",
+        "n_workhourfile",
+        "n_afterhourfile",
+        "file_mean_file_len",
+        "file_mean_file_nwords",
+        "file_n_compf",
+        "file_n_phof",
+        "file_n_docf",
+        "file_n_txtf",
+        "file_n_exef",
+        "afterhourfile_n_compf",
+        "afterhourfile_n_phof",
+        "afterhourfile_n_docf",
+        "afterhourfile_n_txtf",
+        "afterhourfile_n_exef",
+        "n_email",
+        "n_workhouremail",
+        "n_afterhouremail",
+        "email_mean_n_des",
+        "email_mean_n_atts",
+        "email_mean_n_exdes",
+        "email_mean_n_bccdes",
+        "email_mean_email_size",
+        "email_mean_email_text_slen",
+        "email_mean_email_text_nwords",
+        "afterhouremail_mean_n_exdes",
+        "afterhouremail_mean_n_atts",
+        "afterhouremail_mean_email_size",
+        "n_http",
+        "n_workhourhttp",
+        "n_afterhourhttp",
+        "http_mean_url_len",
+        "http_mean_url_depth",
+        "http_mean_http_c_len",
+        "http_mean_http_c_nwords",
+        "http_n_otherf",
+        "http_n_socnetf",
+        "http_n_cloudf",
+        "http_n_jobf",
+        "afterhourhttp_n_cloudf",
+        "afterhourhttp_n_jobf",
+        "isweekend",
+        "usb_dur_invalid_flag",
+        "afterhour_ratio_allact",
+        "has_activity_allact",
+        "afterhour_ratio_logon",
+        "has_activity_logon",
+        "afterhour_ratio_usb",
+        "has_activity_usb",
+        "afterhour_ratio_file",
+        "has_activity_file",
+        "afterhour_ratio_email",
+        "has_activity_email",
+        "afterhour_ratio_http",
+        "has_activity_http",
+        "email_ext_recipient_share",
+        "weekend_afterhour_allact",
+        "usb_file_coactivity",
+        "user_prior_obs_count",
+        "user_has_prior_obs",
+        "user_days_since_prev_obs",
+        "user_used_pop_fallback",
+        "user_hist_obs_count_7d",
+        "user_hist_obs_count_14d",
+        "user_hist_obs_count_30d",
+        "user_has_sufficient_hist_7d",
+        "user_has_sufficient_hist_30d",
+        "n_allact_hist_mean",
+        "n_allact_hist_std",
+        "n_allact_zscore_hist",
+        "n_afterhourallact_hist_mean",
+        "n_afterhourallact_hist_std",
+        "n_afterhourallact_zscore_hist",
+        "n_logon_hist_mean",
+        "n_logon_hist_std",
+        "n_logon_zscore_hist",
+        "n_usb_hist_mean",
+        "n_usb_hist_std",
+        "n_usb_zscore_hist",
+        "n_afterhourusb_hist_mean",
+        "n_afterhourusb_hist_std",
+        "n_afterhourusb_zscore_hist",
+        "usb_mean_usb_dur_hist_mean",
+        "usb_mean_usb_dur_hist_std",
+        "usb_mean_usb_dur_zscore_hist",
+        "n_file_hist_mean",
+        "n_file_hist_std",
+        "n_file_zscore_hist",
+        "n_afterhourfile_hist_mean",
+        "n_afterhourfile_hist_std",
+        "n_afterhourfile_zscore_hist",
+        "file_n_docf_hist_mean",
+        "file_n_docf_hist_std",
+        "file_n_docf_zscore_hist",
+        "n_email_hist_mean",
+        "n_email_hist_std",
+        "n_email_zscore_hist",
+        "email_mean_n_atts_hist_mean",
+        "email_mean_n_atts_hist_std",
+        "email_mean_n_atts_zscore_hist",
+        "http_n_cloudf_hist_mean",
+        "http_n_cloudf_hist_std",
+        "http_n_cloudf_zscore_hist",
+        "http_n_jobf_hist_mean",
+        "http_n_jobf_hist_std",
+        "http_n_jobf_zscore_hist",
+        "n_allact_roll_7d_sum",
+        "n_allact_roll_7d_mean",
+        "n_allact_roll_14d_sum",
+        "n_allact_roll_14d_mean",
+        "n_allact_roll_30d_sum",
+        "n_allact_roll_30d_mean",
+        "n_allact_roll_7v30_mean_diff",
+        "n_afterhourallact_roll_7d_sum",
+        "n_afterhourallact_roll_7d_mean",
+        "n_afterhourallact_roll_14d_sum",
+        "n_afterhourallact_roll_14d_mean",
+        "n_afterhourallact_roll_30d_sum",
+        "n_afterhourallact_roll_30d_mean",
+        "n_afterhourallact_roll_7v30_mean_diff",
+        "n_usb_roll_7d_sum",
+        "n_usb_roll_7d_mean",
+        "n_usb_roll_14d_sum",
+        "n_usb_roll_14d_mean",
+        "n_usb_roll_30d_sum",
+        "n_usb_roll_30d_mean",
+        "n_usb_roll_7v30_mean_diff",
+        "n_afterhourusb_roll_7d_sum",
+        "n_afterhourusb_roll_7d_mean",
+        "n_afterhourusb_roll_14d_sum",
+        "n_afterhourusb_roll_14d_mean",
+        "n_afterhourusb_roll_30d_sum",
+        "n_afterhourusb_roll_30d_mean",
+        "n_afterhourusb_roll_7v30_mean_diff",
+        "n_file_roll_7d_sum",
+        "n_file_roll_7d_mean",
+        "n_file_roll_14d_sum",
+        "n_file_roll_14d_mean",
+        "n_file_roll_30d_sum",
+        "n_file_roll_30d_mean",
+        "n_file_roll_7v30_mean_diff",
+        "n_afterhourfile_roll_7d_sum",
+        "n_afterhourfile_roll_7d_mean",
+        "n_afterhourfile_roll_14d_sum",
+        "n_afterhourfile_roll_14d_mean",
+        "n_afterhourfile_roll_30d_sum",
+        "n_afterhourfile_roll_30d_mean",
+        "n_afterhourfile_roll_7v30_mean_diff",
+        "file_n_docf_roll_7d_sum",
+        "file_n_docf_roll_7d_mean",
+        "file_n_docf_roll_14d_sum",
+        "file_n_docf_roll_14d_mean",
+        "file_n_docf_roll_30d_sum",
+        "file_n_docf_roll_30d_mean",
+        "file_n_docf_roll_7v30_mean_diff",
+        "email_mean_n_atts_roll_7d_sum",
+        "email_mean_n_atts_roll_7d_mean",
+        "email_mean_n_atts_roll_14d_sum",
+        "email_mean_n_atts_roll_14d_mean",
+        "email_mean_n_atts_roll_30d_sum",
+        "email_mean_n_atts_roll_30d_mean",
+        "email_mean_n_atts_roll_7v30_mean_diff",
+        "http_n_cloudf_roll_7d_sum",
+        "http_n_cloudf_roll_7d_mean",
+        "http_n_cloudf_roll_14d_sum",
+        "http_n_cloudf_roll_14d_mean",
+        "http_n_cloudf_roll_30d_sum",
+        "http_n_cloudf_roll_30d_mean",
+        "http_n_cloudf_roll_7v30_mean_diff",
+        "http_n_jobf_roll_7d_sum",
+        "http_n_jobf_roll_7d_mean",
+        "http_n_jobf_roll_14d_sum",
+        "http_n_jobf_roll_14d_mean",
+        "http_n_jobf_roll_30d_sum",
+        "http_n_jobf_roll_30d_mean",
+        "http_n_jobf_roll_7v30_mean_diff",
+        "http_n_leakf",
+        "afterhourhttp_n_leakf",
+        "http_n_hackf",
+        "http_n_leakf_hist_mean",
+        "http_n_leakf_hist_std",
+        "http_n_leakf_zscore_hist",
+        "http_n_hackf_hist_mean",
+        "http_n_hackf_hist_std",
+        "http_n_hackf_zscore_hist",
+        "http_n_leakf_roll_7d_sum",
+        "http_n_leakf_roll_7d_mean",
+        "http_n_leakf_roll_14d_sum",
+        "http_n_leakf_roll_14d_mean",
+        "http_n_leakf_roll_30d_sum",
+        "http_n_leakf_roll_30d_mean",
+        "http_n_leakf_roll_7v30_mean_diff",
+        "http_n_hackf_roll_7d_sum",
+        "http_n_hackf_roll_7d_mean",
+        "http_n_hackf_roll_14d_sum",
+        "http_n_hackf_roll_14d_mean",
+        "http_n_hackf_roll_30d_sum",
+        "http_n_hackf_roll_30d_mean",
+        "http_n_hackf_roll_7v30_mean_diff"
+      ]
+    }
+  },
+  "train_fitted_preprocessing": {
+    "usb_valid_positive_medians": {
+      "usb_mean_usb_dur": 1172.0,
+      "workhourusb_mean_usb_dur": 1201.0,
+      "afterhourusb_mean_usb_dur": 446.0
+    },
+    "population_fallback_means": {
+      "n_allact": 99.0465827917009,
+      "n_afterhourallact": 6.537760548021541,
+      "n_logon": 1.4317062742893927,
+      "n_usb": 0.6260070039919872,
+      "n_afterhourusb": 0.05449470857532654,
+      "usb_mean_usb_dur": 345.16601212651284,
+      "n_file": 1.3579577935023324,
+      "n_afterhourfile": 0.12998698160611433,
+      "file_n_docf": 1.139042211301503,
+      "n_email": 7.940389206742664,
+      "email_mean_n_atts": 0.4006559958428185,
+      "http_n_cloudf": 0.12275720935594979,
+      "http_n_jobf": 0.8763060427445273,
+      "http_n_leakf": 0.00022578026296194882,
+      "http_n_hackf": 0.0001633304029937502
+    },
+    "population_fallback_stds": {
+      "n_allact": 63.36669961861704,
+      "n_afterhourallact": 9.641777816741431,
+      "n_logon": 0.8145984721046555,
+      "n_usb": 1.8632867443380412,
+      "n_afterhourusb": 0.3758475207419224,
+      "usb_mean_usb_dur": 2648.8602609893846,
+      "n_file": 4.7027858390132335,
+      "n_afterhourfile": 1.1241020428458126,
+      "file_n_docf": 3.9721883910159863,
+      "n_email": 5.266982727100942,
+      "email_mean_n_atts": 0.6210750826096328,
+      "http_n_cloudf": 0.5820917864419273,
+      "http_n_jobf": 3.095062617269384,
+      "http_n_leakf": 0.01534073295265176,
+      "http_n_hackf": 0.031457402397986785
+    },
+    "constant_cols_dropped_train": [
+      "file_mean_file_depth",
+      "file_n_otherf"
+    ],
+    "duplicate_cols_dropped_train": {},
+    "min_user_history": 5,
+    "rolling_windows_days": [
+      7,
+      14,
+      30
+    ],
+    "zscore_clip": 20.0
+  },
+  "feature_descriptions": {
+    "n_allact": {
+      "category": "all_activity_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily aggregate activity count from source CSV."
+    },
+    "n_workhourallact": {
+      "category": "all_activity_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily aggregate activity count from source CSV."
+    },
+    "n_afterhourallact": {
+      "category": "all_activity_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily aggregate activity count from source CSV."
+    },
+    "n_logon": {
+      "category": "logon_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily logon activity count from source CSV."
+    },
+    "n_workhourlogon": {
+      "category": "logon_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily logon activity count from source CSV."
+    },
+    "n_afterhourlogon": {
+      "category": "logon_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily logon activity count from source CSV."
+    },
+    "n_usb": {
+      "category": "usb_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily USB activity count from source CSV."
+    },
+    "n_workhourusb": {
+      "category": "usb_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily USB activity count from source CSV."
+    },
+    "n_afterhourusb": {
+      "category": "usb_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily USB activity count from source CSV."
+    },
+    "usb_mean_usb_dur": {
+      "category": "usb_base",
+      "config_scope": "primary_and_extended",
+      "description": "Mean USB session duration with negative -1.0 sentinels replaced by train-only positive median."
+    },
+    "workhourusb_mean_usb_dur": {
+      "category": "usb_base",
+      "config_scope": "primary_and_extended",
+      "description": "Mean USB session duration with negative -1.0 sentinels replaced by train-only positive median."
+    },
+    "afterhourusb_mean_usb_dur": {
+      "category": "usb_base",
+      "config_scope": "primary_and_extended",
+      "description": "Mean USB session duration with negative -1.0 sentinels replaced by train-only positive median."
+    },
+    "n_file": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "n_workhourfile": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "n_afterhourfile": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "file_mean_file_len": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Mean file length metric from source CSV (NOT confirmed as file size in bytes)."
+    },
+    "file_mean_file_nwords": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "file_n_compf": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "file_n_phof": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "file_n_docf": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "file_n_txtf": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "file_n_exef": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "afterhourfile_n_compf": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "afterhourfile_n_phof": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "afterhourfile_n_docf": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "afterhourfile_n_txtf": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "afterhourfile_n_exef": {
+      "category": "file_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily file activity count/statistic from source CSV (no sensitivity tier available)."
+    },
+    "n_email": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "n_workhouremail": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "n_afterhouremail": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "email_mean_n_des": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "email_mean_n_atts": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "email_mean_n_exdes": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "email_mean_n_bccdes": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "email_mean_email_size": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Mean daily email size from source CSV (averaged per email, not total bytes transferred)."
+    },
+    "email_mean_email_text_slen": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "email_mean_email_text_nwords": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "afterhouremail_mean_n_exdes": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "afterhouremail_mean_n_atts": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "afterhouremail_mean_email_size": {
+      "category": "email_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily email activity count/statistic from source CSV."
+    },
+    "n_http": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "n_workhourhttp": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "n_afterhourhttp": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_mean_url_len": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_mean_url_depth": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_mean_http_c_len": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_mean_http_c_nwords": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_n_otherf": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_n_socnetf": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_n_cloudf": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "http_n_jobf": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "afterhourhttp_n_cloudf": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "afterhourhttp_n_jobf": {
+      "category": "http_base",
+      "config_scope": "primary_and_extended",
+      "description": "Daily HTTP activity count/statistic from source CSV (no domain trust score available)."
+    },
+    "isweekend": {
+      "category": "temporal_flag",
+      "config_scope": "primary_and_extended",
+      "description": "Binary weekend indicator (isweekday dropped as exact complement 1 - isweekend)."
+    },
+    "usb_dur_invalid_flag": {
+      "category": "usb",
+      "config_scope": "primary_and_extended",
+      "description": "1 if any raw USB mean duration column contained negative sentinel (<0), else 0."
+    },
+    "afterhour_ratio_allact": {
+      "category": "after_hours_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourallact / n_allact when n_allact > 0, else 0.0."
+    },
+    "has_activity_allact": {
+      "category": "activity_presence",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_allact > 0, else 0.0 (distinguishes zero-denominator from workhour-only)."
+    },
+    "afterhour_ratio_logon": {
+      "category": "after_hours_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourlogon / n_logon when n_logon > 0, else 0.0."
+    },
+    "has_activity_logon": {
+      "category": "activity_presence",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_logon > 0, else 0.0 (distinguishes zero-denominator from workhour-only)."
+    },
+    "afterhour_ratio_usb": {
+      "category": "after_hours_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourusb / n_usb when n_usb > 0, else 0.0."
+    },
+    "has_activity_usb": {
+      "category": "activity_presence",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_usb > 0, else 0.0 (distinguishes zero-denominator from workhour-only)."
+    },
+    "afterhour_ratio_file": {
+      "category": "after_hours_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourfile / n_file when n_file > 0, else 0.0."
+    },
+    "has_activity_file": {
+      "category": "activity_presence",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_file > 0, else 0.0 (distinguishes zero-denominator from workhour-only)."
+    },
+    "afterhour_ratio_email": {
+      "category": "after_hours_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhouremail / n_email when n_email > 0, else 0.0."
+    },
+    "has_activity_email": {
+      "category": "activity_presence",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_email > 0, else 0.0 (distinguishes zero-denominator from workhour-only)."
+    },
+    "afterhour_ratio_http": {
+      "category": "after_hours_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourhttp / n_http when n_http > 0, else 0.0."
+    },
+    "has_activity_http": {
+      "category": "activity_presence",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_http > 0, else 0.0 (distinguishes zero-denominator from workhour-only)."
+    },
+    "email_ext_recipient_share": {
+      "category": "email_ratio",
+      "config_scope": "primary_and_extended",
+      "description": "clip(email_mean_n_exdes / email_mean_n_des, 0, 1) when email_mean_n_des > 0, else 0.0."
+    },
+    "weekend_afterhour_allact": {
+      "category": "interaction",
+      "config_scope": "primary_and_extended",
+      "description": "isweekend * n_afterhourallact."
+    },
+    "usb_file_coactivity": {
+      "category": "interaction",
+      "config_scope": "primary_and_extended",
+      "description": "1.0 if n_usb > 0 and n_file > 0 on the same day, else 0.0."
+    },
+    "user_prior_obs_count": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_has_prior_obs": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_days_since_prev_obs": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_used_pop_fallback": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_hist_obs_count_7d": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_hist_obs_count_14d": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_hist_obs_count_30d": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_has_sufficient_hist_7d": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "user_has_sufficient_hist_30d": {
+      "category": "history_availability",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user observation history / fallback indicator."
+    },
+    "n_allact_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_allact (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_allact_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_allact (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_allact_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_allact - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_afterhourallact_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_afterhourallact (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_afterhourallact_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_afterhourallact (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_afterhourallact_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_afterhourallact - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_logon_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_logon (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_logon_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_logon (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_logon_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_logon - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_usb_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_usb (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_usb_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_usb (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_usb_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_usb - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_afterhourusb_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_afterhourusb (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_afterhourusb_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_afterhourusb (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_afterhourusb_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_afterhourusb - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "usb_mean_usb_dur_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of usb_mean_usb_dur (train-only pop fallback if < 5 prior obs)."
+    },
+    "usb_mean_usb_dur_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of usb_mean_usb_dur (train-only pop fallback if < 5 prior obs)."
+    },
+    "usb_mean_usb_dur_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((usb_mean_usb_dur - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_file_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_file (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_file_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_file (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_file_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_file - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_afterhourfile_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_afterhourfile (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_afterhourfile_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_afterhourfile (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_afterhourfile_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_afterhourfile - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "file_n_docf_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of file_n_docf (train-only pop fallback if < 5 prior obs)."
+    },
+    "file_n_docf_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of file_n_docf (train-only pop fallback if < 5 prior obs)."
+    },
+    "file_n_docf_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((file_n_docf - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_email_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of n_email (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_email_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of n_email (train-only pop fallback if < 5 prior obs)."
+    },
+    "n_email_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((n_email - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "email_mean_n_atts_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of email_mean_n_atts (train-only pop fallback if < 5 prior obs)."
+    },
+    "email_mean_n_atts_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of email_mean_n_atts (train-only pop fallback if < 5 prior obs)."
+    },
+    "email_mean_n_atts_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((email_mean_n_atts - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "http_n_cloudf_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of http_n_cloudf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_cloudf_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of http_n_cloudf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_cloudf_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((http_n_cloudf - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "http_n_jobf_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding mean of http_n_jobf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_jobf_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "primary_and_extended",
+      "description": "Strictly past-only per-user expanding sample std of http_n_jobf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_jobf_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "primary_and_extended",
+      "description": "clip((http_n_jobf - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "n_allact_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_allact over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "n_allact_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_allact across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "n_allact_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_allact over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "n_allact_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_allact across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "n_allact_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_allact over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "n_allact_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_allact across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "n_allact_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "n_allact_roll_7d_mean - n_allact_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "n_afterhourallact_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourallact over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "n_afterhourallact_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourallact across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourallact_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourallact over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "n_afterhourallact_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourallact across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourallact_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourallact over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "n_afterhourallact_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourallact across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourallact_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourallact_roll_7d_mean - n_afterhourallact_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "n_usb_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_usb over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "n_usb_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_usb across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "n_usb_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_usb over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "n_usb_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_usb across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "n_usb_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_usb over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "n_usb_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_usb across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "n_usb_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "n_usb_roll_7d_mean - n_usb_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "n_afterhourusb_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourusb over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "n_afterhourusb_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourusb across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourusb_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourusb over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "n_afterhourusb_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourusb across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourusb_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourusb over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "n_afterhourusb_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourusb across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourusb_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourusb_roll_7d_mean - n_afterhourusb_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "n_file_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_file over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "n_file_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_file across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "n_file_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_file over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "n_file_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_file across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "n_file_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_file over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "n_file_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_file across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "n_file_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "n_file_roll_7d_mean - n_file_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "n_afterhourfile_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourfile over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "n_afterhourfile_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourfile across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourfile_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourfile over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "n_afterhourfile_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourfile across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourfile_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of n_afterhourfile over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "n_afterhourfile_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of n_afterhourfile across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "n_afterhourfile_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "n_afterhourfile_roll_7d_mean - n_afterhourfile_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "file_n_docf_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of file_n_docf over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "file_n_docf_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of file_n_docf across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "file_n_docf_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of file_n_docf over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "file_n_docf_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of file_n_docf across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "file_n_docf_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of file_n_docf over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "file_n_docf_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of file_n_docf across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "file_n_docf_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "file_n_docf_roll_7d_mean - file_n_docf_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "email_mean_n_atts_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of email_mean_n_atts over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "email_mean_n_atts_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of email_mean_n_atts across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "email_mean_n_atts_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of email_mean_n_atts over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "email_mean_n_atts_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of email_mean_n_atts across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "email_mean_n_atts_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of email_mean_n_atts over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "email_mean_n_atts_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of email_mean_n_atts across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "email_mean_n_atts_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "email_mean_n_atts_roll_7d_mean - email_mean_n_atts_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "http_n_cloudf_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of http_n_cloudf over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "http_n_cloudf_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of http_n_cloudf across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "http_n_cloudf_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of http_n_cloudf over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "http_n_cloudf_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of http_n_cloudf across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "http_n_cloudf_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of http_n_cloudf over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "http_n_cloudf_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of http_n_cloudf across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "http_n_cloudf_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "http_n_cloudf_roll_7d_mean - http_n_cloudf_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "http_n_jobf_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of http_n_jobf over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "http_n_jobf_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of http_n_jobf across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "http_n_jobf_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of http_n_jobf over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "http_n_jobf_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of http_n_jobf across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "http_n_jobf_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "primary_and_extended",
+      "description": "Sum of http_n_jobf over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "http_n_jobf_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "primary_and_extended",
+      "description": "Mean of http_n_jobf across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "http_n_jobf_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "primary_and_extended",
+      "description": "http_n_jobf_roll_7d_mean - http_n_jobf_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "http_n_leakf": {
+      "category": "http_threat_category_ablation",
+      "config_scope": "extended_ablation_only",
+      "description": "URL category count with extreme label exclusivity in EDA; excluded from Config A primary set."
+    },
+    "afterhourhttp_n_leakf": {
+      "category": "http_threat_category_ablation",
+      "config_scope": "extended_ablation_only",
+      "description": "URL category count with extreme label exclusivity in EDA; excluded from Config A primary set."
+    },
+    "http_n_hackf": {
+      "category": "http_threat_category_ablation",
+      "config_scope": "extended_ablation_only",
+      "description": "URL category count with extreme label exclusivity in EDA; excluded from Config A primary set."
+    },
+    "http_n_leakf_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Strictly past-only per-user expanding mean of http_n_leakf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_leakf_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "extended_ablation_only",
+      "description": "Strictly past-only per-user expanding sample std of http_n_leakf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_leakf_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "extended_ablation_only",
+      "description": "clip((http_n_leakf - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "http_n_hackf_hist_mean": {
+      "category": "baseline_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Strictly past-only per-user expanding mean of http_n_hackf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_hackf_hist_std": {
+      "category": "baseline_std",
+      "config_scope": "extended_ablation_only",
+      "description": "Strictly past-only per-user expanding sample std of http_n_hackf (train-only pop fallback if < 5 prior obs)."
+    },
+    "http_n_hackf_zscore_hist": {
+      "category": "baseline_zscore",
+      "config_scope": "extended_ablation_only",
+      "description": "clip((http_n_hackf - hist_mean) / safe_std, -20.0, 20.0); safe_std falls back to train pop std if hist_std == 0."
+    },
+    "http_n_leakf_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "extended_ablation_only",
+      "description": "Sum of http_n_leakf over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "http_n_leakf_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Mean of http_n_leakf across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "http_n_leakf_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "extended_ablation_only",
+      "description": "Sum of http_n_leakf over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "http_n_leakf_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Mean of http_n_leakf across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "http_n_leakf_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "extended_ablation_only",
+      "description": "Sum of http_n_leakf over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "http_n_leakf_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Mean of http_n_leakf across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "http_n_leakf_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "extended_ablation_only",
+      "description": "http_n_leakf_roll_7d_mean - http_n_leakf_roll_30d_mean (strictly past-only gradual shift indicator)."
+    },
+    "http_n_hackf_roll_7d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "extended_ablation_only",
+      "description": "Sum of http_n_hackf over strictly earlier observed days in calendar window [d - 7, d - 1]."
+    },
+    "http_n_hackf_roll_7d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Mean of http_n_hackf across strictly earlier OBSERVED days in calendar window [d - 7, d - 1] (0.0 if none observed)."
+    },
+    "http_n_hackf_roll_14d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "extended_ablation_only",
+      "description": "Sum of http_n_hackf over strictly earlier observed days in calendar window [d - 14, d - 1]."
+    },
+    "http_n_hackf_roll_14d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Mean of http_n_hackf across strictly earlier OBSERVED days in calendar window [d - 14, d - 1] (0.0 if none observed)."
+    },
+    "http_n_hackf_roll_30d_sum": {
+      "category": "rolling_calendar_sum",
+      "config_scope": "extended_ablation_only",
+      "description": "Sum of http_n_hackf over strictly earlier observed days in calendar window [d - 30, d - 1]."
+    },
+    "http_n_hackf_roll_30d_mean": {
+      "category": "rolling_calendar_mean",
+      "config_scope": "extended_ablation_only",
+      "description": "Mean of http_n_hackf across strictly earlier OBSERVED days in calendar window [d - 30, d - 1] (0.0 if none observed)."
+    },
+    "http_n_hackf_roll_7v30_mean_diff": {
+      "category": "slow_leak_trend",
+      "config_scope": "extended_ablation_only",
+      "description": "http_n_hackf_roll_7d_mean - http_n_hackf_roll_30d_mean (strictly past-only gradual shift indicator)."
+    }
+  }
+}
